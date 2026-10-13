@@ -31,6 +31,7 @@ export const contacts = [
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/fly-by-mouse", label: "Fly By Mouse" },
+  { href: "/uti", label: "UTI" },
   { href: "/support", label: "Support" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },

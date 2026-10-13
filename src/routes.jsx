@@ -1,5 +1,6 @@
 import App from "./App.jsx"
 import FlyByMousePage from "./pages/FlyByMousePage.jsx"
+import UtiPage from "./pages/UtiPage.jsx"
 import SupportPage from "./pages/SupportPage.jsx"
 import ContactPage from "./pages/ContactPage.jsx"
 import PrivacyPage from "./pages/PrivacyPage.jsx"
@@ -12,6 +13,7 @@ import NotFoundPage from "./pages/NotFoundPage.jsx"
 const routes = {
   "/": App,
   "/fly-by-mouse": FlyByMousePage,
+  "/uti": UtiPage,
   "/support": SupportPage,
   "/contact": ContactPage,
   "/privacy": PrivacyPage,

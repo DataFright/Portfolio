@@ -23,8 +23,8 @@ export default function ContactPage() {
           </p>
           <p>I reply within {SITE.replyWindow}.</p>
           <p>
-            Need help with Fly By Mouse? Include your Unity version and the console message — the
-            <a href="/support"> support page</a> lists everything that helps.
+            Need help with Fly By Mouse or UTI? Include your Unity version and the console message —
+            the <a href="/support">support page</a> lists everything that helps.
           </p>
           <p>
             Hiring, collaborating, or just curious about the project? Same address. More about me and

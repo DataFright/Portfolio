@@ -22,6 +22,7 @@ const TOL = 1
 const ROUTES = [
   { path: '/', h1: 'Matthew Swaney' },
   { path: '/fly-by-mouse', h1: 'Fly By Mouse' },
+  { path: '/uti', h1: 'UTI' },
   { path: '/support', h1: 'Support' },
   { path: '/contact', h1: 'Contact' },
   { path: '/privacy', h1: 'Data notice' },
@@ -129,11 +130,32 @@ test.describe('Sheet index and required pages', () => {
     await expect(page.locator('a[href="mailto:matthew.j.swaney@gmail.com"]').first()).toBeVisible()
   })
 
-  test('the product page and the privacy page do not claim the store link is live', async ({ page }) => {
-    await page.goto('/fly-by-mouse')
-    await expect(page.getByText('coming soon').first()).toBeVisible()
-    const storeLinks = await page.locator('a[href*="assetstore.unity.com"]').count()
-    expect(storeLinks, 'no Asset Store link may appear before the listing is live').toBe(0)
+  test('the product pages do not claim the store link is live', async ({ page }) => {
+    for (const path of ['/fly-by-mouse', '/uti']) {
+      await page.goto(path)
+      await expect(page.getByText('coming soon').first()).toBeVisible()
+      const storeLinks = await page.locator('a[href*="assetstore.unity.com"]').count()
+      expect(storeLinks, `no Asset Store link may appear on ${path} before the listing is live`).toBe(0)
+    }
+  })
+
+  test('/uti shows its captures, and every image file is served', async ({ page }) => {
+    await page.goto('/uti')
+    const srcs = await page.locator('.grid img.preview').evaluateAll(imgs => imgs.map(i => i.getAttribute('src')))
+    expect(srcs.length, 'six captures').toBe(6)
+    for (const src of srcs) {
+      const res = await page.request.get(src)
+      expect(res.status(), `${src} status`).toBe(200)
+      expect(res.headers()['content-type'], `${src} type`).toMatch(/^image\//)
+    }
+    const alts = await page.locator('.grid img.preview').evaluateAll(imgs => imgs.map(i => i.getAttribute('alt') || ''))
+    alts.forEach(alt => expect(alt.length, 'every capture has alt text').toBeGreaterThan(20))
+  })
+
+  test('/support covers both products', async ({ page }) => {
+    await page.goto('/support')
+    await expect(page.getByRole('heading', { name: 'Fly By Mouse: try these first' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'UTI: try these first' })).toBeVisible()
   })
 })
 
@@ -162,6 +184,14 @@ test.describe('Home page: featured card', () => {
     expect(m.featTop).toBeLessThan(m.introTop)
     expect(m.introTop).toBeLessThan(m.projectsTop)
     expect(Math.abs(m.leftGap - m.rightGap), 'featured card is centred on the page').toBeLessThan(0.5)
+  })
+
+  test('UTI is the second featured card, linking to its product page', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForSelector('.featured')
+    const names = await page.locator('.featured .card--featured h2').allTextContents()
+    expect(names).toEqual(['Fly By Mouse', 'UTI'])
+    await expect(page.locator('.featured').nth(1).locator('a.action', { hasText: 'Product Page' })).toHaveAttribute('href', '/uti')
   })
 
   test('the two original project cards are still there, below it', async ({ page }) => {

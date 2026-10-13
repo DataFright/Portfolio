@@ -1,6 +1,3 @@
-import MouseAimDiagram from "./MouseAimDiagram.jsx"
-import { flyByMouse as fbm } from "../content/flyByMouse.js"
-
 function Section({ section }) {
   return (
     <div>
@@ -20,25 +17,32 @@ function Section({ section }) {
   )
 }
 
-// The featured card on the home page. Same panel language as the other project
-// cards (.card, .section-tag, .chip-row, .detail), laid out as two columns on
-// desktop: the schematic and package tree on the left, the write-up on the right.
-export default function FeaturedProject() {
+// A featured product card on the home page. Same panel language as the other
+// project cards (.card, .section-tag, .chip-row, .detail), laid out as two columns
+// on desktop: the schematic and package tree on the left, the write-up on the right.
+//
+//   product     content object (src/content/*.js): name, structure, sections, status
+//   Diagram     the schematic component for the left column
+//   annotation  the blueprint tag over the schematic
+//   href        the product page; the card's links all lead there
+//   focus       the first chip, "Focus Type: ..."
+//   chips       the other chips
+export default function FeaturedProject({ product, Diagram, annotation, href, focus, chips = [] }) {
   return (
-    <section className="featured" aria-label="Featured project">
+    <section className="featured" aria-label={`Featured project: ${product.name}`}>
       <article className="card card--featured reveal">
         <div className="feature-side">
-          <a className="feature-media" href="/fly-by-mouse" aria-label="Fly By Mouse product page">
-            <p className="section-tag section-tag--project">SECTION B1 : PROJECT_3 // FEATURED</p>
-            <MouseAimDiagram />
+          <a className="feature-media" href={href} aria-label={`${product.name} product page`}>
+            <p className="section-tag section-tag--project">{annotation}</p>
+            <Diagram />
           </a>
           <div className="card-body">
             <div className="detail structure-block">
               <h3>Package Structure</h3>
-              <pre className="structure-tree">{fbm.structure}</pre>
+              <pre className="structure-tree">{product.structure}</pre>
             </div>
             <div className="detail open">
-              {fbm.sections
+              {product.sections
                 .filter(section => section.column === "side")
                 .map(section => (
                   <Section key={section.title} section={section} />
@@ -48,15 +52,18 @@ export default function FeaturedProject() {
         </div>
 
         <div className="feature-main card-body">
-          <h2>{fbm.name}</h2>
+          <h2>{product.name}</h2>
           <p className="url">Unity Asset Store · by DataFright</p>
           <div className="chip-row">
-            <p className="type-pill">Focus Type: Unity tool, mouse-aim flight controller</p>
-            <p className="type-pill soft">Unity 6.3 · URP · Input System</p>
-            <p className="type-pill soft">{fbm.status}</p>
+            <p className="type-pill">{focus}</p>
+            {chips.map(chip => (
+              <p className="type-pill soft" key={chip}>
+                {chip}
+              </p>
+            ))}
           </div>
           <div className="meta-links">
-            <a className="action" href="/fly-by-mouse">
+            <a className="action" href={href}>
               Product Page
             </a>
             <a className="action secondary" href="/support">
@@ -68,7 +75,7 @@ export default function FeaturedProject() {
           </div>
 
           <div className="detail open">
-            {fbm.sections
+            {product.sections
               .filter(section => section.column !== "side")
               .map(section => (
                 <Section key={section.title} section={section} />

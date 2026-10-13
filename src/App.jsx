@@ -1,6 +1,10 @@
 import PageShell, { PageHero } from './components/PageShell.jsx'
 import FeaturedProject from './components/FeaturedProject.jsx'
 import ContactList from './components/ContactList.jsx'
+import MouseAimDiagram from './components/MouseAimDiagram.jsx'
+import UtiDiagram from './components/UtiDiagram.jsx'
+import { flyByMouse } from './content/flyByMouse.js'
+import { uti } from './content/uti.js'
 
 const projects = [
   {
@@ -273,7 +277,7 @@ function App() {
   return (
     <PageShell
       title="Matthew Swaney's Portfolio"
-      rail={{ live: "PROJECT_01+02=LIVE // 03=PRE-LAUNCH" }}
+      rail={{ live: "PROJECT_01+02=LIVE // 03+04=PRE-LAUNCH" }}
     >
       <PageHero
         title="Matthew Swaney"
@@ -281,7 +285,23 @@ function App() {
         current="/"
       />
 
-      <FeaturedProject />
+      <FeaturedProject
+        product={flyByMouse}
+        Diagram={MouseAimDiagram}
+        annotation="SECTION B1 : PROJECT_3 // FEATURED"
+        href="/fly-by-mouse"
+        focus="Focus Type: Unity tool, mouse-aim flight controller"
+        chips={["Unity 6.3 · URP · Input System", flyByMouse.status]}
+      />
+
+      <FeaturedProject
+        product={uti}
+        Diagram={UtiDiagram}
+        annotation="SECTION B1B : PROJECT_4 // FEATURED"
+        href="/uti"
+        focus="Focus Type: Unity tool, behaviour recorder and inspector"
+        chips={["Unity 6.3 · Built-in · URP", uti.status]}
+      />
 
       <section className="intro-grid" aria-label="Profile">
         <article className="intro-card">
@@ -297,8 +317,9 @@ function App() {
             guardrails, and a clear path from MVP to scale.
           </p>
           <p>
-            I also run DataFright, an indie startup. Its first product, Fly By Mouse, is a
-            mouse-aim flight controller for Unity, heading to the Unity Asset Store.
+            I also run DataFright, an indie startup. Its first products are Fly By Mouse, a
+            mouse-aim flight controller for Unity, and UTI, a tool that records what a GameObject
+            actually did. Both are heading to the Unity Asset Store.
           </p>
         </article>
 
