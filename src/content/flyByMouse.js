@@ -8,11 +8,14 @@ export const flyByMouse = {
   summary:
     "You move an aim point, and an autopilot flies the aircraft to it — banking to turn, protecting the airframe from over-stressing itself, coordinating its own rudder. Point where you want to go, and it goes there.",
   inspiredBy: "Inspired by War Thunder-style mouse aim.",
-  status: "Pre-launch",
+  version: "1.1",
+  status: "In Unity review",
   store: "Unity Asset Store — coming soon",
 
   requirements: [
-    ["Unity", "6.3 (built and tested on 6000.3.21f1)"],
+    ["Unity", "6000.0 through 6000.6"],
+    ["Built on", "6000.0.85f1"],
+    ["Checked on", "6000.7 beta · Unity 7 alpha"],
     ["Render", "URP"],
     ["Input", "Input System package"],
     ["Step", "Fixed timestep 0.02 s (Unity default)"],
@@ -81,7 +84,7 @@ export const flyByMouse = {
     {
       title: "Development",
       content:
-        "C# on Unity 6.3 with URP and the Input System. Five assembly definitions (Runtime, HUD, Combat, AI, Game). Airframe, handling and environment are three separate ScriptableObjects, so one aircraft can fly very differently in different worlds.",
+        "C# for Unity 6000.0 through 6000.6, with URP and the Input System. Five assembly definitions (Runtime, HUD, Combat, AI, Game). Airframe, handling and environment are three separate ScriptableObjects, so one aircraft can fly very differently in different worlds.",
     },
     {
       title: "Structure",
@@ -102,7 +105,7 @@ export const flyByMouse = {
       title: "Release",
       column: "side",
       content:
-        "Pre-launch. Being prepared for the Unity Asset Store as a single paid package, published by DataFright. The store link will be added here when it is live.",
+        "In Unity review. Submitted to the Unity Asset Store as a single paid package, published by DataFright. The store link will be added here when it is live.",
     },
   ],
 
@@ -159,7 +162,7 @@ export const flyByMouse = {
   ],
 
   flyInFive: [
-    "Unity 6.3, URP and the Input System package, with Active Input Handling set to Input System Package (New) or Both.",
+    "Unity 6000.0 through 6000.6, URP and the Input System package, with Active Input Handling set to Input System Package (New) or Both.",
     "Delete the scene's own Main Camera — the rig brings its own.",
     "Drag Runtime/Prefabs/FlightRig.prefab into the scene.",
     "Press Play, click in the Game view, move the mouse. Esc pauses.",

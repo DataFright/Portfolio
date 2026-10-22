@@ -277,7 +277,7 @@ function App() {
   return (
     <PageShell
       title="Matthew Swaney's Portfolio"
-      rail={{ live: "PROJECT_01+02=LIVE // 03+04=PRE-LAUNCH" }}
+      rail={{ live: "PROJECT_01+02=LIVE // 03+04=IN_UNITY_REVIEW" }}
     >
       <PageHero
         title="Matthew Swaney"
@@ -291,7 +291,7 @@ function App() {
         annotation="SECTION B1 : PROJECT_3 // FEATURED"
         href="/fly-by-mouse"
         focus="Focus Type: Unity tool, mouse-aim flight controller"
-        chips={["Unity 6.3 · URP · Input System", flyByMouse.status]}
+        chips={[`v${flyByMouse.version}`, "Unity 6000.0–6000.6 · URP · Input System", flyByMouse.status]}
       />
 
       <FeaturedProject
@@ -300,7 +300,7 @@ function App() {
         annotation="SECTION B1B : PROJECT_4 // FEATURED"
         href="/uti"
         focus="Focus Type: Unity tool, behaviour recorder and inspector"
-        chips={["Unity 6.3 · Built-in · URP", uti.status]}
+        chips={[`v${uti.version}`, "Unity 6000.0–6000.6 · Built-in · URP", uti.status]}
       />
 
       <section className="intro-grid" aria-label="Profile">

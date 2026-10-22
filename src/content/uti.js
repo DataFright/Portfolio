@@ -9,11 +9,14 @@ export const uti = {
   madeFor: "Made for people, and a natural fit for AI agents.",
   summary:
     "Attach a Bean Tracker to any GameObject, press Play, and UTI captures its position, rotation and any numbers you choose over time. Small, independent components write that out as CSV and JSON Lines, draw it live in the Scene view, and render it to a PNG of the path.",
-  status: "Pre-launch",
+  version: "1.0.1",
+  status: "In Unity review",
   store: "Unity Asset Store — coming soon",
 
   requirements: [
-    ["Unity", "6.3 (built and tested on 6000.3.21f1; also run on 6000.5.6f1)"],
+    ["Unity", "6000.0 through 6000.6"],
+    ["Built on", "6000.0.85f1"],
+    ["Checked on", "6000.7 beta · Unity 7 alpha"],
     ["Render", "Built-in and URP verified; HDRP not verified"],
     ["Packages", "None — Unity's built-in modules only"],
     ["Input", "Only the Mouse Tracker reads input: Input Manager (Old) or Both"],
@@ -41,7 +44,7 @@ export const uti = {
     {
       title: "Development",
       content:
-        "C# on Unity 6.3, about 2,550 lines in one assembly (UTI.Runtime), with no scenes and no package dependencies. The tracker records; the logger, visualizer and snapshot exporter only read what it captured, so any combination works.",
+        "C# for Unity 6000.0 through 6000.6, about 2,550 lines in one assembly (UTI.Runtime), with no scenes and no package dependencies. The tracker records; the logger, visualizer and snapshot exporter only read what it captured, so any combination works.",
     },
     {
       title: "Structure",
@@ -62,7 +65,7 @@ export const uti = {
       title: "Release",
       column: "side",
       content:
-        "Pre-launch. Being prepared for the Unity Asset Store as a single paid package, published by DataFright. The store link will be added here when it is live.",
+        "In Unity review. Submitted to the Unity Asset Store as a single paid package, published by DataFright. The store link will be added here when it is live.",
     },
   ],
 
@@ -177,7 +180,7 @@ export const uti = {
 \\-- BeanConfig.txt   # your defaults (optional)`,
 
   inFive: [
-    "Unity 6.3. Import UTI; everything lands in Assets/UTI.",
+    "Unity 6000.0 through 6000.6. Import UTI; everything lands in Assets/UTI.",
     "On a GameObject that moves, Add Component → UTI → Bean Tracker, then UTI → Bean Logger with Output Targets set to Csv.",
     "Press Play and let it move, then press Stop.",
     "Open <project root>/UTI/BeanLogs — there is your CSV and its sidecar. Add Bean Snapshot Exporter for a picture, and Bean Visualizer for the live trail.",

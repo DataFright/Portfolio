@@ -20,13 +20,16 @@ export default function SupportPage() {
           <p className="section-tag section-tag--container">SECTION S-A : GET HELP</p>
           <h2>Get help</h2>
           <p>
-            Email <a href={`mailto:${SITE.email}?subject=Support%20request`}>{SITE.email}</a> with
+            Email <a href={`mailto:${SITE.supportEmail}?subject=Support%20request`}>{SITE.supportEmail}</a> with
             “Fly By Mouse” or “UTI” in the subject. I reply within {SITE.replyWindow}.
           </p>
           <p>To let me reproduce it, please include:</p>
           <ul>
-            <li>your Unity version (for example 6000.3.21f1) and render pipeline</li>
-            <li>the version of the package you imported (for UTI, the sidecar’s packageVersion)</li>
+            <li>your Unity version (for example 6000.0.85f1) and render pipeline</li>
+            <li>
+              the version of the package you imported (latest: Fly By Mouse {fbm.version}, UTI{" "}
+              {uti.version}; for UTI, the sidecar’s packageVersion)
+            </li>
             <li>the console message, copied in full</li>
             <li>what you did, and what you expected to happen</li>
             <li>a short screen capture, if the problem is visual</li>
@@ -38,7 +41,7 @@ export default function SupportPage() {
           <ul className="contact-list spec-list">
             <li>
               <span>Email</span>
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
             </li>
             <li>
               <span>Reply</span>
@@ -80,6 +83,10 @@ export default function SupportPage() {
         <article className="intro-card contact-card">
           <h2>Fly By Mouse requirements</h2>
           <ul className="contact-list spec-list">
+            <li>
+              <span>Version</span>
+              <b>{fbm.version}</b>
+            </li>
             {fbm.requirements.map(([label, text]) => (
               <li key={label}>
                 <span>{label}</span>
@@ -111,6 +118,10 @@ export default function SupportPage() {
         <article className="intro-card contact-card">
           <h2>UTI requirements</h2>
           <ul className="contact-list spec-list">
+            <li>
+              <span>Version</span>
+              <b>{uti.version}</b>
+            </li>
             {uti.requirements.map(([label, text]) => (
               <li key={label}>
                 <span>{label}</span>
@@ -146,7 +157,7 @@ export default function SupportPage() {
             <h3>Not covered</h3>
             <ul>
               <li>Building or integrating your own game around either package.</li>
-              <li>Other Unity versions: Unity 6.3 is the supported configuration (Fly By Mouse with URP; UTI with Built-in or URP). I will look at reports from others but cannot promise a fix.</li>
+              <li>Other Unity versions: 6000.0 through 6000.6 is the supported range (Fly By Mouse with URP; UTI with Built-in or URP). Both have been checked on the 6000.7 beta and the Unity 7 alpha; I will look at reports from those or others but cannot promise a fix.</li>
               <li>Built players: UTI is an Editor-time development tool.</li>
             </ul>
           </article>

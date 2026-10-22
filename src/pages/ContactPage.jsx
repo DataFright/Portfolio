@@ -23,18 +23,20 @@ export default function ContactPage() {
           </p>
           <p>I reply within {SITE.replyWindow}.</p>
           <p>
-            Need help with Fly By Mouse or UTI? Include your Unity version and the console message —
-            the <a href="/support">support page</a> lists everything that helps.
-          </p>
-          <p>
             Hiring, collaborating, or just curious about the project? Same address. More about me and
             my other projects is on the <a href="/">home page</a>.
+          </p>
+          <p>
+            Need help with Fly By Mouse or UTI? Email{" "}
+            <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> with your Unity version
+            and the console message — the <a href="/support">support page</a> lists everything that
+            helps.
           </p>
         </article>
 
         <article className="intro-card contact-card">
           <h2>Contact</h2>
-          <ContactList />
+          <ContactList withSupport />
         </article>
       </section>
     </PageShell>

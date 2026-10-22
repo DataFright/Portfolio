@@ -3,7 +3,6 @@ import FlyByMousePage from "./pages/FlyByMousePage.jsx"
 import UtiPage from "./pages/UtiPage.jsx"
 import SupportPage from "./pages/SupportPage.jsx"
 import ContactPage from "./pages/ContactPage.jsx"
-import PrivacyPage from "./pages/PrivacyPage.jsx"
 import NotFoundPage from "./pages/NotFoundPage.jsx"
 
 // One real URL per sheet. Every link between sheets is a plain <a href>, so each
@@ -16,7 +15,6 @@ const routes = {
   "/uti": UtiPage,
   "/support": SupportPage,
   "/contact": ContactPage,
-  "/privacy": PrivacyPage,
 }
 
 export function resolveRoute(pathname) {

@@ -6,7 +6,7 @@ export default function UtiPage() {
   return (
     <PageShell
       title="UTI — Unit'ing Testing Inspector, a behaviour recorder for Unity — DataFright"
-      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "UTI=PRE-LAUNCH" }}
+      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "UTI=IN_UNITY_REVIEW" }}
     >
       <PageHero title={uti.name} sub={`${uti.tagline} ${uti.madeFor}`} current="/uti" />
 
@@ -29,6 +29,10 @@ export default function UtiPage() {
         <article className="intro-card contact-card">
           <h2>Spec sheet</h2>
           <ul className="contact-list spec-list">
+            <li>
+              <span>Version</span>
+              <b>{uti.version}</b>
+            </li>
             {uti.requirements.map(([label, text]) => (
               <li key={label}>
                 <span>{label}</span>
@@ -144,7 +148,7 @@ export default function UtiPage() {
           <p className="section-tag section-tag--container">SECTION U-F : RELEASE</p>
           <h2>Status</h2>
           <p>
-            <strong>{uti.status}.</strong> UTI is being prepared for the Unity Asset Store as a single
+            <strong>{uti.status}.</strong> UTI has been submitted to the Unity Asset Store as a single
             paid package, published by DataFright. The store link will appear here when it is live.
           </p>
           <p>
@@ -163,10 +167,6 @@ export default function UtiPage() {
             <li>
               <span>Contact</span>
               <a href="/contact">/contact</a>
-            </li>
-            <li>
-              <span>Privacy</span>
-              <a href="/privacy">/privacy</a>
             </li>
           </ul>
         </article>

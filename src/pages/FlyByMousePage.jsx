@@ -6,7 +6,7 @@ export default function FlyByMousePage() {
   return (
     <PageShell
       title="Fly By Mouse — a mouse-aim flight controller for Unity — DataFright"
-      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "FLY_BY_MOUSE=PRE-LAUNCH" }}
+      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "FLY_BY_MOUSE=IN_UNITY_REVIEW" }}
     >
       <PageHero title={fbm.name} sub={`${fbm.tagline} ${fbm.inspiredBy}`} current="/fly-by-mouse" />
 
@@ -26,6 +26,10 @@ export default function FlyByMousePage() {
         <article className="intro-card contact-card">
           <h2>Spec sheet</h2>
           <ul className="contact-list spec-list">
+            <li>
+              <span>Version</span>
+              <b>{fbm.version}</b>
+            </li>
             {fbm.requirements.map(([label, text]) => (
               <li key={label}>
                 <span>{label}</span>
@@ -119,7 +123,7 @@ export default function FlyByMousePage() {
           <p className="section-tag section-tag--container">SECTION F-E : RELEASE</p>
           <h2>Status</h2>
           <p>
-            <strong>{fbm.status}.</strong> Fly By Mouse is being prepared for the Unity Asset Store as
+            <strong>{fbm.status}.</strong> Fly By Mouse has been submitted to the Unity Asset Store as
             a single paid package, published by DataFright. The store link will appear here when it is
             live.
           </p>
@@ -139,10 +143,6 @@ export default function FlyByMousePage() {
             <li>
               <span>Contact</span>
               <a href="/contact">/contact</a>
-            </li>
-            <li>
-              <span>Privacy</span>
-              <a href="/privacy">/privacy</a>
             </li>
           </ul>
         </article>

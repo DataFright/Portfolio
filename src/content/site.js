@@ -5,12 +5,20 @@ export const SITE = {
   owner: "Matthew Swaney",
   brand: "DataFright",
   email: "matthew.j.swaney@gmail.com",
+  supportEmail: "support.datafright@proton.me",
   replyWindow: "3 business days",
 }
 
 export const contacts = [
   { label: "Phone", text: "816 944 7474", href: "tel:+18169447474" },
   { label: "Email", text: SITE.email, href: `mailto:${SITE.email}` },
+  // Shown on /contact only (ContactList withSupport); the home card keeps the short list.
+  {
+    label: "Support",
+    text: SITE.supportEmail,
+    href: `mailto:${SITE.supportEmail}`,
+    support: true,
+  },
   {
     label: "LinkedIn",
     text: "matthew-swaney82",
@@ -34,5 +42,4 @@ export const navLinks = [
   { href: "/uti", label: "UTI" },
   { href: "/support", label: "Support" },
   { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy" },
 ]

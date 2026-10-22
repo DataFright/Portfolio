@@ -25,7 +25,6 @@ const ROUTES = [
   { path: '/uti', h1: 'UTI' },
   { path: '/support', h1: 'Support' },
   { path: '/contact', h1: 'Contact' },
-  { path: '/privacy', h1: 'Data notice' },
 ]
 const WIDTHS = [1400, 900, 600, 390]
 
@@ -119,15 +118,21 @@ test.describe('Sheet index and required pages', () => {
     await expect(page.locator('h1')).toHaveText('Support')
   })
 
-  test('/support gives the email and the reply promise', async ({ page }) => {
+  test('/support gives the support email and the reply promise', async ({ page }) => {
     await page.goto('/support')
-    await expect(page.locator('a[href^="mailto:matthew.j.swaney@gmail.com"]').first()).toBeVisible()
+    await expect(page.locator('a[href^="mailto:support.datafright@proton.me"]').first()).toBeVisible()
     await expect(page.getByText('within 3 business days').first()).toBeVisible()
   })
 
   test('/contact gives a working email link', async ({ page }) => {
     await page.goto('/contact')
     await expect(page.locator('a[href="mailto:matthew.j.swaney@gmail.com"]').first()).toBeVisible()
+    await expect(page.locator('a[href="mailto:support.datafright@proton.me"]').first()).toBeVisible()
+  })
+
+  test('/privacy is gone', async ({ page }) => {
+    await page.goto('/privacy')
+    await expect(page.locator('h1')).toHaveText('Sheet not found')
   })
 
   test('the product pages do not claim the store link is live', async ({ page }) => {
