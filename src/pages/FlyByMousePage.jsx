@@ -1,12 +1,13 @@
 import PageShell, { PageHero } from "../components/PageShell.jsx"
 import MouseAimDiagram from "../components/MouseAimDiagram.jsx"
+import Changelog from "../components/Changelog.jsx"
 import { flyByMouse as fbm } from "../content/flyByMouse.js"
 
 export default function FlyByMousePage() {
   return (
     <PageShell
       title="Fly By Mouse — a mouse-aim flight controller for Unity — DataFright"
-      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "FLY_BY_MOUSE=IN_UNITY_REVIEW" }}
+      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "FLY_BY_MOUSE=APPROVED" }}
     >
       <PageHero title={fbm.name} sub={`${fbm.tagline} ${fbm.inspiredBy}`} current="/fly-by-mouse" />
 
@@ -20,6 +21,10 @@ export default function FlyByMousePage() {
             hard. Around that core you get the pieces of a flyable game: data-driven aircraft, a plane
             mode and a spaceship mode, configurable worlds, guns and damage, a HUD, a basic enemy AI,
             pause and respawn. <strong>You get the pieces; the game is yours.</strong>
+          </p>
+          <p>
+            Two aircraft come with it, a low-poly trainer plane and the Nimbus saucer, ready-made for
+            space, and a bare-bones scene to open and press Play.
           </p>
         </article>
 
@@ -65,12 +70,12 @@ export default function FlyByMousePage() {
         {fbm.shots.map((shot, i) => (
           <article className="card reveal" key={shot.src}>
             <div className="preview-link">
-              <p className="section-tag section-tag--project">SECTION F-B{i + 1} : PLAYTEST_DEMO_{i + 1}</p>
+              <p className="section-tag section-tag--project">SECTION F-B{i + 1} : {shot.tag}</p>
               <img className="preview" src={shot.src} alt={shot.alt} loading="lazy" />
             </div>
             <div className="card-body">
               <h2>{shot.title}</h2>
-              <p className="url">{fbm.shotsNote}</p>
+              <p className="url">{shot.caption}</p>
             </div>
           </article>
         ))}
@@ -82,8 +87,8 @@ export default function FlyByMousePage() {
           <p className="eyebrow">What you get</p>
           <h2>The pieces of a flyable game</h2>
           <p>
-            One drag-in prefab, the three-asset data model that makes aircraft and worlds
-            configuration rather than code, and twelve docs that ship with it.
+            One drag-in prefab, a scene to press Play in, the three-asset data model that makes
+            aircraft and worlds configuration rather than code, and twelve docs that ship with it.
           </p>
         </div>
 
@@ -123,9 +128,12 @@ export default function FlyByMousePage() {
           <p className="section-tag section-tag--container">SECTION F-E : RELEASE</p>
           <h2>Status</h2>
           <p>
-            <strong>{fbm.status}.</strong> Fly By Mouse has been submitted to the Unity Asset Store as
-            a single paid package, published by DataFright. The store link will appear here when it is
-            live.
+            <strong>Approved, not yet published.</strong> The Unity Asset Store team approved Fly By
+            Mouse {fbm.version} on 16 November 2026. It goes on sale as a single paid package, published
+            by DataFright, with a planned launch; the store link will appear here when it does.
+          </p>
+          <p>
+            What changed in each version is in the <a href="#changelog">changelog</a> below.
           </p>
           <p>
             Questions before then? <a href="/contact">Get in touch</a>. Already have it and stuck?{" "}
@@ -147,6 +155,12 @@ export default function FlyByMousePage() {
           </ul>
         </article>
       </section>
+
+      <Changelog
+        product={fbm}
+        tag="SECTION F-F : CHANGELOG"
+        intro="What changed in each version, newest first. The full notes ship in the package as CHANGELOG.md."
+      />
     </PageShell>
   )
 }

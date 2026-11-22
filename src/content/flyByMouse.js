@@ -1,6 +1,6 @@
 // Fly By Mouse facts. Every line here is checkable against the package's own
-// docs (Assets/FlightControls/START_HERE.md and Documentation/01–12) — if the
-// product changes, change it here and both the home card and /fly-by-mouse follow.
+// docs (Assets/FlightControls/START_HERE.md, CHANGELOG.md and Documentation/01–12) — if
+// the product changes, change it here and both the home card and /fly-by-mouse follow.
 
 export const flyByMouse = {
   name: "Fly By Mouse",
@@ -8,14 +8,14 @@ export const flyByMouse = {
   summary:
     "You move an aim point, and an autopilot flies the aircraft to it — banking to turn, protecting the airframe from over-stressing itself, coordinating its own rudder. Point where you want to go, and it goes there.",
   inspiredBy: "Inspired by War Thunder-style mouse aim.",
-  version: "1.1",
-  status: "In Unity review",
+  version: "1.1.1",
+  status: "Approved by Unity · not yet published",
   store: "Unity Asset Store — coming soon",
 
   requirements: [
-    ["Unity", "6000.0 through 6000.6"],
-    ["Built on", "6000.0.85f1"],
-    ["Checked on", "6000.7 beta · Unity 7 alpha"],
+    ["Unity", "Unity 6 — 6000.0 or newer"],
+    ["Built on", "6000.3.21f1"],
+    ["Tested on", "6000.0 · 6000.3 · 6000.5 · 6000.6 · 6000.7 beta · Unity 7 alpha"],
     ["Render", "URP"],
     ["Input", "Input System package"],
     ["Step", "Fixed timestep 0.02 s (Unity default)"],
@@ -23,49 +23,63 @@ export const flyByMouse = {
 
   structure: `Assets/FlightControls/
 |-- START_HERE.md      # master doc: what ships, where to read next
+|-- CHANGELOG.md       # each version, and the Unity versions tested
 |-- Documentation/     # 12 docs, one per area
+|-- Scenes/            # FirstFlight.unity: open it, press Play
 |-- Runtime/           # flight core, aim rig, input, config types
-|   \\-- Prefabs/       # FlightRig.prefab, Aircraft.prefab
+|   \\-- Prefabs/       # FlightRig, NimbusRig, Aircraft skeleton
 |-- Combat/            # gun, health, crash death, effects
 |-- HUD/               # FlightHud
 |-- AI/                # EnemyPilot, EnemySquadron
 |-- Game/              # pause, respawn, play-area bounds
-|-- Configs/           # Earth + trainer handling (default setup)
+|-- Configs/           # Earth + trainer handling, and Space
 \\-- Models/            # the trainer and the Nimbus`,
 
-  // Early playtest demos, shown on /fly-by-mouse as proof of concept. The aircraft and
-  // scenes in them are not part of the shipped package; the captions say so.
-  shotsNote: "Proof of concept from an early playtest. None of this is in the final product.",
+  // Captures of 1.1.1, shown on /fly-by-mouse. The trainer and the Nimbus are the two aircraft
+  // that ship in the package; the scenes they fly in are DataFright's own demo scenes, which do
+  // not (notInTheBox says so). Files live in public/previews/.
   shots: [
     {
-      src: "/previews/fly-by-mouse-formation.png",
-      title: "Playtest demo: formation",
-      alt: "Four low-poly jets in formation over a flat ground plane, seen from behind, with a crosshair at the centre of the view.",
+      src: "/previews/fly-by-mouse-trainer-hud.webp",
+      tag: "TRAINER",
+      title: "The trainer, banking",
+      caption: "The trainer that ships in the package, banking into a turn over the grid.",
+      alt: "A white low-poly trainer plane banking hard over a grey grid ground under a pink sky, with speed, throttle, altitude and G readouts in the corners.",
     },
     {
-      src: "/previews/fly-by-mouse-propeller.png",
-      title: "Playtest demo: propeller aircraft",
-      alt: "A bright magenta propeller aircraft seen from behind over a flat ground plane, with scattered orange cubes in the air.",
+      src: "/previews/fly-by-mouse-trainer-stall.webp",
+      tag: "STALL",
+      title: "Slow, nose high: a stall",
+      caption: "Energy matters: pull too long and the speed bleeds away. The HUD calls the stall.",
+      alt: "The trainer seen from below against a pink sky, nose high, with a red STALL warning at the top of the screen and its speed at 25 km/h.",
     },
     {
-      src: "/previews/fly-by-mouse-side.png",
-      title: "Playtest demo: side view",
-      alt: "A dark low-poly jet with a blue tail fin seen from the side against a pale sky with scattered orange cubes.",
+      src: "/previews/fly-by-mouse-trainer-vs-ai.webp",
+      tag: "VS_AI",
+      title: "Against the enemy AI",
+      caption: "The basic enemy AI flies the same autopilot as the player. Two enemies ahead, and the trainer turning in on them.",
+      alt: "The trainer banking over a grey grid ground toward two small enemy planes against a pink sky.",
     },
     {
-      src: "/previews/fly-by-mouse-chase.png",
-      title: "Playtest demo: chase camera",
-      alt: "A low-poly jet with red tail fins seen from directly behind against a pale sky, with a crosshair above it.",
+      src: "/previews/fly-by-mouse-trainer-kill.webp",
+      tag: "COMBAT",
+      title: "Combat",
+      caption: "Guns, health and crash death ship in the package, with tracers, hit flashes and explosions.",
+      alt: "The trainer diving over a grey grid ground, with two dark purple clouds of smoke ahead of it.",
     },
     {
-      src: "/previews/fly-by-mouse-space-hud.png",
-      title: "Playtest demo: space and HUD",
-      alt: "A magenta propeller aircraft seen from behind in a starfield, with speed, throttle, altitude and G readouts in the corners.",
+      src: "/previews/fly-by-mouse-nimbus-coast.webp",
+      tag: "NIMBUS",
+      title: "The Nimbus, in space",
+      caption: "The Nimbus saucer ships ready-made for space: same controls, same autopilot, on thrusters.",
+      alt: "A grey flying saucer with a glass dome banking in a starfield over a dark floor with an orange line of lights, the HUD reading COAST.",
     },
     {
-      src: "/previews/fly-by-mouse-banking.png",
-      title: "Playtest demo: banking",
-      alt: "A magenta propeller aircraft banking steeply in a starfield above a flat ground plane.",
+      src: "/previews/fly-by-mouse-nimbus-boost.webp",
+      tag: "BOOST",
+      title: "The Nimbus, on boost",
+      caption: "In space it accelerates and brakes on thrusters, coasts when you let go, and boosts.",
+      alt: "The flying saucer seen from behind in a starfield, the HUD reading 780 km/h and BOOST.",
     },
   ],
 
@@ -79,33 +93,33 @@ export const flyByMouse = {
     {
       title: "Utility",
       content:
-        "Gives Unity developers the flight feel plus the scaffolding to hang their own aircraft on it: data-driven airframes, a plane mode and a spaceship mode, configurable worlds, guns, a HUD, a basic enemy AI, pause and respawn. You get the pieces; the game is yours.",
+        "Gives Unity developers the flight feel plus the scaffolding to hang their own aircraft on it: data-driven airframes, a plane mode and a spaceship mode, configurable worlds, guns, a HUD, a basic enemy AI, pause and respawn. A bare-bones scene and the Nimbus saucer ready-made for space let you press Play first. You get the pieces; the game is yours.",
     },
     {
       title: "Development",
       content:
-        "C# for Unity 6000.0 through 6000.6, with URP and the Input System. Five assembly definitions (Runtime, HUD, Combat, AI, Game). Airframe, handling and environment are three separate ScriptableObjects, so one aircraft can fly very differently in different worlds.",
+        "C# for Unity 6 (6000.0 or newer), with URP and the Input System. Five assembly definitions (Runtime, HUD, Combat, AI, Game). Airframe, handling and environment are three separate ScriptableObjects, so one aircraft can fly very differently in different worlds.",
     },
     {
       title: "Structure",
       list: [
-        ["Runtime/", "flight core, aim rig, input, config types, FlightRig.prefab"],
+        ["Runtime/", "flight core, aim rig, input, config types, FlightRig and NimbusRig prefabs"],
         ["Combat/", "gun, health, crash death, tracers, impacts, explosions"],
         ["HUD/ · AI/ · Game/", "flight HUD, basic enemy AI, pause / respawn / play bounds"],
-        ["Documentation/", "12 docs plus START_HERE.md, shipped inside the package"],
+        ["Scenes/ · Documentation/", "FirstFlight.unity, and 12 docs plus START_HERE.md"],
       ],
     },
     {
       title: "Testing",
       column: "side",
       content:
-        "Built against 166 automated tests that fly the real rig with simulated keyboard and mouse input, plus a packaging audit that checks every asset reference points at a file that ships. A tooltip sits on every serialized field.",
+        "279 automated tests (44 Edit Mode, 235 Play Mode) that fly the real rig with simulated keyboard and mouse input. For 1.1.1 the package was imported into a fresh project on seven Unity versions, 6000.0 to the Unity 7 alpha, and passed the full suite on each. A packaging audit checks every asset reference points at a file that ships.",
     },
     {
       title: "Release",
       column: "side",
       content:
-        "In Unity review. Submitted to the Unity Asset Store as a single paid package, published by DataFright. The store link will be added here when it is live.",
+        "Version 1.1.1, approved by the Unity Asset Store team on 16 November 2026 and not yet published: the launch is being planned. A single paid package, published by DataFright. The store link will be added here when it goes on sale.",
     },
   ],
 
@@ -131,8 +145,8 @@ export const flyByMouse = {
       title: "Plane and spaceship",
       items: [
         "Aerodynamic mode flies like an aircraft; Thruster mode like a spaceship — same controls, same autopilot.",
-        "The world decides which: gravity and air density are parameters.",
-        "Earth ships configured; the Moon, Mars, thin air and space are one small asset each, and documented.",
+        "The Nimbus saucer ships ready-made for space: NimbusRig.prefab on Configs/Space.asset.",
+        "The Moon, Mars, thin or thick air are one small asset each, and documented.",
       ],
     },
     {
@@ -156,20 +170,51 @@ export const flyByMouse = {
       items: [
         "Five assembly definitions: Runtime, HUD, Combat, AI and Game.",
         "Twelve docs and a master START_HERE page ship inside the package.",
-        "Drag in FlightRig.prefab and press Play.",
+        "Open Scenes/FirstFlight.unity and press Play, or drag FlightRig.prefab into a scene of your own.",
       ],
     },
   ],
 
   flyInFive: [
-    "Unity 6000.0 through 6000.6, URP and the Input System package, with Active Input Handling set to Input System Package (New) or Both.",
-    "Delete the scene's own Main Camera — the rig brings its own.",
-    "Drag Runtime/Prefabs/FlightRig.prefab into the scene.",
-    "Press Play, click in the Game view, move the mouse. Esc pauses.",
+    "Unity 6 (6000.0 or newer), URP and the Input System package, with Active Input Handling set to Input System Package (New) or Both.",
+    "Open Scenes/FirstFlight.unity and press Play — or, in a scene of your own, delete its Main Camera (the rig brings its own) and drag in Runtime/Prefabs/FlightRig.prefab.",
+    "Click in the Game view and move the mouse. Esc pauses.",
+    "For space, drag in Runtime/Prefabs/NimbusRig.prefab in place of FlightRig.",
+  ],
+
+  // The release notes, newest first, in the publisher's words (one item per sentence or
+  // heading). The full notes ship in the package as CHANGELOG.md.
+  changelog: [
+    {
+      version: "1.1.1",
+      notes: [
+        "Adds a bare-bones scene, Scenes/FirstFlight.unity, to open and press Play, and the Nimbus saucer ready-made for space (Runtime/Prefabs/NimbusRig.prefab on Configs/Space.asset).",
+        "Docs updated to match.",
+        "No code changes.",
+      ],
+    },
+    {
+      version: "1.1.0",
+      notes: [
+        "Works on Unity 6000.0 through 6000.6 (1.0 did not compile on 6000.5 or newer), and checked on the 6000.7 beta and the Unity 7 alpha.",
+        "Fixes: in space, tracers now stay on the aiming cross while drifting; double-tap F and the held brake no longer swing the nose off the aim; velocity set by your own code (a checkpoint, a jump pad) no longer kicks the nose; the aim no longer lags the aircraft; a one-frame view pop on some respawns; a memory leak when firing; ground tagged on a parent object now kills; empty setup references now log a clear message; enemy attack turns now keep their length at low frame rates.",
+        "Feel: the chase camera is reframed so the aiming cross sits just above the aircraft.",
+        "The enemy safety floor is now 900 m.",
+        "Docs: every doc reviewed. Full notes are in CHANGELOG.md.",
+      ],
+    },
+    {
+      version: "1.0",
+      notes: [
+        "Initial release.",
+        "Mouse-aim flight controller with data-driven aircraft, plane and spaceship modes, guns, a HUD, a basic enemy AI, pause and respawn.",
+        "Built and tested on Unity 6000.3.21f1 with URP.",
+      ],
+    },
   ],
 
   notInTheBox:
-    "A scene, a ground, an enemy prefab, a space world, other planets. There is no take-off or landing — the ground is something you crash into. The package cannot bring the Ground tag with it, so you create it and tag your own ground.",
+    "A level or terrain, a ground you can crash into, an enemy prefab, other planets. There is no take-off or landing — the ground is something you crash into. The included scene's grid ground is only a picture: the package cannot bring the Ground tag with it, so you create it and tag your own ground. The pictures on this page are real captures of 1.1.1's trainer and Nimbus, flown in DataFright's own demo scenes; those scenes are not part of the package.",
 
   // First-flight troubleshooting, from Documentation/01_FLIGHT_RIG.md §6.
   firstFlightFixes: [
@@ -177,7 +222,7 @@ export const flyByMouse = {
     ["Console: There are 2 audio listeners in the scene", "The scene's own camera is still there — delete it; the rig brings its own."],
     ["The aircraft drops like a stone at Play", "initialSpeed is 0 on your copy of the rig; the shipped rig starts at 134 m/s."],
     ["It immediately turns round after Play", "You rotated the aircraft instead of the rig root."],
-    ["Flying into the ground does nothing (Tag: Ground is not defined.)", "The Ground tag is missing, or not assigned to your ground."],
+    ["Flying into the ground does nothing (Tag: Ground is not defined.)", "The Ground tag is missing, or not assigned to your ground. The included scene's ground has no collider on purpose."],
     ["No cursor and no way out in the editor", "Press Esc — it pauses and unlocks the cursor."],
   ],
 }

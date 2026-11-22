@@ -21,15 +21,18 @@ function Section({ section }) {
 // project cards (.card, .section-tag, .chip-row, .detail), laid out as two columns
 // on desktop: the schematic and package tree on the left, the write-up on the right.
 //
-//   product     content object (src/content/*.js): name, structure, sections, status
+//   product     content object (src/content/*.js): name, structure, sections, status;
+//               the card's heading is fullName when the product has one (the sheet
+//               index keeps the short name)
 //   Diagram     the schematic component for the left column
 //   annotation  the blueprint tag over the schematic
 //   href        the product page; the card's links all lead there
 //   focus       the first chip, "Focus Type: ..."
 //   chips       the other chips
 export default function FeaturedProject({ product, Diagram, annotation, href, focus, chips = [] }) {
+  const title = product.fullName || product.name
   return (
-    <section className="featured" aria-label={`Featured project: ${product.name}`}>
+    <section className="featured" aria-label={`Featured project: ${title}`}>
       <article className="card card--featured reveal">
         <div className="feature-side">
           <a className="feature-media" href={href} aria-label={`${product.name} product page`}>
@@ -52,7 +55,7 @@ export default function FeaturedProject({ product, Diagram, annotation, href, fo
         </div>
 
         <div className="feature-main card-body">
-          <h2>{product.name}</h2>
+          <h2>{title}</h2>
           <p className="url">Unity Asset Store · by DataFright</p>
           <div className="chip-row">
             <p className="type-pill">{focus}</p>

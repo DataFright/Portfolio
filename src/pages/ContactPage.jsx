@@ -27,7 +27,7 @@ export default function ContactPage() {
             my other projects is on the <a href="/">home page</a>.
           </p>
           <p>
-            Need help with Fly By Mouse or UTI? Email{" "}
+            Need help with Fly By Mouse or BEAN!? Email{" "}
             <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> with your Unity version
             and the console message — the <a href="/support">support page</a> lists everything that
             helps.

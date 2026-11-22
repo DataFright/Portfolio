@@ -108,7 +108,9 @@ function makeDesktop() {
     name: 'desktop',
     columns,
     pad: { top: 2, bottom: 4 },
-    hero:    { start: contentStart, span: 40 },
+    // The title block spans the whole content width so a long product name
+    // stays on one line; the subhead keeps its 40-cell measure.
+    hero:    { start: contentStart, span: contentSpan, subSpan: 40 },
     intro: {
       start: contentStart, span: contentSpan,
       main:    { start: 1,                span: introMainCells },
@@ -141,7 +143,7 @@ function makeTablet() {
     name: 'tablet',
     columns,
     pad: { top: 2, bottom: 3 },
-    hero:    { start: contentStart, span: 32 },
+    hero:    { start: contentStart, span: contentSpan, subSpan: 32 },
     intro: {
       start: contentStart, span: contentSpan,
       main:    { start: 1, span: contentSpan },
@@ -174,7 +176,7 @@ function makeSmallTablet() {
     name: 'small-tablet',
     columns,
     pad: { top: 2, bottom: 3 },
-    hero: { start: contentStart, span: 28 },
+    hero: { start: contentStart, span: contentSpan, subSpan: 28 },
     intro: {
       start: contentStart, span: contentSpan,
       main:    { start: 1, span: contentSpan },
@@ -203,7 +205,7 @@ function makeMobile(availCells) {
     name: 'mobile',
     columns,
     pad: { top: 2, bottom: 3 },
-    hero:    { start: contentStart, span: contentSpan },
+    hero:    { start: contentStart, span: contentSpan, subSpan: contentSpan },
     intro: {
       start: contentStart, span: contentSpan,
       main:    { start: 1, span: contentSpan },
@@ -288,6 +290,7 @@ function applyLayout(L, cell = BASE_CELL) {
   // Hero
   set('--hero-start', L.hero.start)
   set('--hero-cells', L.hero.span)
+  set('--hero-sub-cells', L.hero.subSpan)
 
   // Intro section
   set('--intro-start',         L.intro.start)

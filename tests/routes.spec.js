@@ -22,7 +22,7 @@ const TOL = 1
 const ROUTES = [
   { path: '/', h1: 'Matthew Swaney' },
   { path: '/fly-by-mouse', h1: 'Fly By Mouse' },
-  { path: '/uti', h1: 'UTI' },
+  { path: '/bean', h1: 'BEAN! Testing and Telemetry Tool' },
   { path: '/support', h1: 'Support' },
   { path: '/contact', h1: 'Contact' },
 ]
@@ -136,7 +136,7 @@ test.describe('Sheet index and required pages', () => {
   })
 
   test('the product pages do not claim the store link is live', async ({ page }) => {
-    for (const path of ['/fly-by-mouse', '/uti']) {
+    for (const path of ['/fly-by-mouse', '/bean']) {
       await page.goto(path)
       await expect(page.getByText('coming soon').first()).toBeVisible()
       const storeLinks = await page.locator('a[href*="assetstore.unity.com"]').count()
@@ -144,24 +144,82 @@ test.describe('Sheet index and required pages', () => {
     }
   })
 
-  test('/uti shows its captures, and every image file is served', async ({ page }) => {
+  for (const [path, count] of [['/fly-by-mouse', 6], ['/bean', 8]]) {
+    test(`${path} shows its ${count} captures, and every image file is served`, async ({ page }) => {
+      await page.goto(path)
+      const srcs = await page.locator('.grid img.preview').evaluateAll(imgs => imgs.map(i => i.getAttribute('src')))
+      expect(srcs.length, `${count} captures`).toBe(count)
+      for (const src of srcs) {
+        const res = await page.request.get(src)
+        expect(res.status(), `${src} status`).toBe(200)
+        expect(res.headers()['content-type'], `${src} type`).toMatch(/^image\//)
+      }
+      const alts = await page.locator('.grid img.preview').evaluateAll(imgs => imgs.map(i => i.getAttribute('alt') || ''))
+      alts.forEach(alt => expect(alt.length, 'every capture has alt text').toBeGreaterThan(20))
+    })
+  }
+
+  test('/uti, the old name, still shows the BEAN! sheet', async ({ page }) => {
     await page.goto('/uti')
-    const srcs = await page.locator('.grid img.preview').evaluateAll(imgs => imgs.map(i => i.getAttribute('src')))
-    expect(srcs.length, 'six captures').toBe(6)
-    for (const src of srcs) {
-      const res = await page.request.get(src)
-      expect(res.status(), `${src} status`).toBe(200)
-      expect(res.headers()['content-type'], `${src} type`).toMatch(/^image\//)
-    }
-    const alts = await page.locator('.grid img.preview').evaluateAll(imgs => imgs.map(i => i.getAttribute('alt') || ''))
-    alts.forEach(alt => expect(alt.length, 'every capture has alt text').toBeGreaterThan(20))
+    await expect(page.locator('h1')).toHaveText('BEAN! Testing and Telemetry Tool')
+    await expect(page.locator('.site-nav a[aria-current="page"]')).toHaveAttribute('href', '/bean')
   })
+
+  for (const [path, versions] of [['/fly-by-mouse', ['1.1.1', '1.1.0', '1.0']], ['/bean', ['2.0.0', '1.0.1', '1.0.0']]]) {
+    test(`${path} lists its changelog newest first, one card under the other`, async ({ page }) => {
+      await page.setViewportSize({ width: 1400, height: 1000 })
+      await page.goto(path)
+      const heads = await page.locator('#changelog .changelog-version').allTextContents()
+      expect(heads).toEqual(versions)
+      await expect(page.locator('a[href="#changelog"]')).toBeVisible()
+
+      // stacked vertically: same left edge and width, each card below the one before,
+      // and the version number beside its notes, not above them, on desktop
+      const boxes = await page.locator('#changelog .changelog-entry').evaluateAll(els =>
+        els.map(el => {
+          const r = el.getBoundingClientRect()
+          const v = el.querySelector('.changelog-version').getBoundingClientRect()
+          const ul = el.querySelector('ul').getBoundingClientRect()
+          return { left: r.left, width: r.width, top: r.top, bottom: r.bottom, versionRight: v.right, notesLeft: ul.left }
+        }),
+      )
+      boxes.forEach((b, i) => {
+        expect(Math.abs(b.left - boxes[0].left), 'same left edge').toBeLessThan(0.5)
+        expect(Math.abs(b.width - boxes[0].width), 'same width').toBeLessThan(0.5)
+        if (i > 0) expect(b.top, 'below the card before').toBeGreaterThanOrEqual(boxes[i - 1].bottom)
+        expect(b.notesLeft, 'notes beside the version').toBeGreaterThan(b.versionRight)
+      })
+    })
+  }
 
   test('/support covers both products', async ({ page }) => {
     await page.goto('/support')
     await expect(page.getByRole('heading', { name: 'Fly By Mouse: try these first' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'UTI: try these first' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'BEAN!: try these first' })).toBeVisible()
   })
+})
+
+test.describe('Title block', () => {
+  // The title spans the whole content width, so on every desktop layout (the cell
+  // shrinks to 20px before the layout drops to tablet) the full product name fits on
+  // one line. Tablets and phones may wrap it.
+  for (const width of [1400, 1366, 1280, 1160]) {
+    test(`/bean @${width}px: the full title sits on one line`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/bean')
+      await page.evaluate(() => document.fonts.ready)
+      const m = await page.evaluate(() => {
+        const h1 = document.querySelector('h1')
+        const range = document.createRange()
+        range.selectNodeContents(h1)
+        const tops = new Set([...range.getClientRects()].map(r => Math.round(r.top)))
+        return { bp: document.documentElement.dataset.bp, lines: tops.size, text: h1.textContent }
+      })
+      expect(m.bp).toBe('desktop')
+      expect(m.text).toBe('BEAN! Testing and Telemetry Tool')
+      expect(m.lines, 'title lines').toBe(1)
+    })
+  }
 })
 
 test.describe('Home page: featured card', () => {
@@ -191,12 +249,12 @@ test.describe('Home page: featured card', () => {
     expect(Math.abs(m.leftGap - m.rightGap), 'featured card is centred on the page').toBeLessThan(0.5)
   })
 
-  test('UTI is the second featured card, linking to its product page', async ({ page }) => {
+  test('BEAN! is the second featured card, linking to its product page', async ({ page }) => {
     await page.goto('/')
     await page.waitForSelector('.featured')
     const names = await page.locator('.featured .card--featured h2').allTextContents()
-    expect(names).toEqual(['Fly By Mouse', 'UTI'])
-    await expect(page.locator('.featured').nth(1).locator('a.action', { hasText: 'Product Page' })).toHaveAttribute('href', '/uti')
+    expect(names).toEqual(['Fly By Mouse', 'BEAN! Testing and Telemetry Tool'])
+    await expect(page.locator('.featured').nth(1).locator('a.action', { hasText: 'Product Page' })).toHaveAttribute('href', '/bean')
   })
 
   test('the two original project cards are still there, below it', async ({ page }) => {

@@ -2,9 +2,9 @@ import PageShell, { PageHero } from './components/PageShell.jsx'
 import FeaturedProject from './components/FeaturedProject.jsx'
 import ContactList from './components/ContactList.jsx'
 import MouseAimDiagram from './components/MouseAimDiagram.jsx'
-import UtiDiagram from './components/UtiDiagram.jsx'
+import BeanDiagram from './components/BeanDiagram.jsx'
 import { flyByMouse } from './content/flyByMouse.js'
-import { uti } from './content/uti.js'
+import { bean } from './content/bean.js'
 
 const projects = [
   {
@@ -277,7 +277,7 @@ function App() {
   return (
     <PageShell
       title="Matthew Swaney's Portfolio"
-      rail={{ live: "PROJECT_01+02=LIVE // 03+04=IN_UNITY_REVIEW" }}
+      rail={{ live: "PROJECT_01+02=LIVE // 03=APPROVED // 04=IN_UNITY_REVIEW" }}
     >
       <PageHero
         title="Matthew Swaney"
@@ -291,16 +291,16 @@ function App() {
         annotation="SECTION B1 : PROJECT_3 // FEATURED"
         href="/fly-by-mouse"
         focus="Focus Type: Unity tool, mouse-aim flight controller"
-        chips={[`v${flyByMouse.version}`, "Unity 6000.0–6000.6 · URP · Input System", flyByMouse.status]}
+        chips={[`v${flyByMouse.version}`, "Unity 6 · URP · Input System", flyByMouse.status]}
       />
 
       <FeaturedProject
-        product={uti}
-        Diagram={UtiDiagram}
+        product={bean}
+        Diagram={BeanDiagram}
         annotation="SECTION B1B : PROJECT_4 // FEATURED"
-        href="/uti"
-        focus="Focus Type: Unity tool, behaviour recorder and inspector"
-        chips={[`v${uti.version}`, "Unity 6000.0–6000.6 · Built-in · URP", uti.status]}
+        href="/bean"
+        focus="Focus Type: Unity tool, testing and telemetry"
+        chips={[`v${bean.version}`, "Unity 6 · Built-in · URP · HDRP", bean.status]}
       />
 
       <section className="intro-grid" aria-label="Profile">
@@ -318,8 +318,9 @@ function App() {
           </p>
           <p>
             I also run DataFright, an indie startup. Its first products are Fly By Mouse, a
-            mouse-aim flight controller for Unity, and UTI, a tool that records what a GameObject
-            actually did. Both are heading to the Unity Asset Store.
+            mouse-aim flight controller for Unity, approved by Unity and getting ready to launch,
+            and BEAN! Testing and Telemetry Tool, which records what a GameObject actually did and
+            checks it, now in Unity&rsquo;s review.
           </p>
         </article>
 

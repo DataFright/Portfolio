@@ -100,14 +100,14 @@ This helps technical reviewers understand scope and maturity quickly.
 
 The site is five real URLs, each a normal page load (no client-side router):
 
-- `/` home, with the Fly By Mouse and UTI featured cards first
-- `/fly-by-mouse` and `/uti` product pages
+- `/` home, with the Fly By Mouse and BEAN! featured cards first
+- `/fly-by-mouse` and `/bean` product pages (`/uti`, BEAN!'s name through 1.0.1, redirects to `/bean`)
 - `/support` and `/contact` (the Unity Asset Store publisher profile links to these; support covers both products)
 
 [src/routes.jsx](src/routes.jsx) maps path to page, and [vercel.json](vercel.json) serves
 `index.html` for the same paths in production. **Add a page in both places.** Site-wide facts
 (email, support email, reply window, sheet index) live in [src/content/site.js](src/content/site.js); product facts
-in [src/content/flyByMouse.js](src/content/flyByMouse.js) and [src/content/uti.js](src/content/uti.js).
+in [src/content/flyByMouse.js](src/content/flyByMouse.js) and [src/content/bean.js](src/content/bean.js).
 [src/components/FeaturedProject.jsx](src/components/FeaturedProject.jsx) renders a home-page card from any
 product's content plus its diagram. All pages reuse the blueprint classes, so the grid snapping covers
 them. [tests/routes.spec.js](tests/routes.spec.js) checks every page at four widths.

@@ -1,8 +1,11 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/uti", "destination": "/bean", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/fly-by-mouse", "destination": "/index.html" },
-    { "source": "/uti", "destination": "/index.html" },
+    { "source": "/bean", "destination": "/index.html" },
     { "source": "/support", "destination": "/index.html" },
     { "source": "/contact", "destination": "/index.html" }
   ]

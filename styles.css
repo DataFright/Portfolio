@@ -24,7 +24,8 @@
   --foreground-drift-y: 0px;
 
   --hero-start: 2;
-  --hero-cells: 40;
+  --hero-cells: 56;
+  --hero-sub-cells: 40;
 
   --intro-start: 2;
   --intro-span-cells: 56;
@@ -250,6 +251,7 @@ h2 {
 
 .subhead {
   margin: 0;
+  max-width: calc(var(--grid-unit) * var(--hero-sub-cells));
   color: var(--muted);
   font-size: 1.12rem;
 }
@@ -637,6 +639,44 @@ h2 {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Changelog (product pages): one full-width card per version, stacked        */
+/* vertically inside the framework panel. Version number in a 6-cell column   */
+/* on the left, its notes beside it; on phones the number sits above.         */
+/* -------------------------------------------------------------------------- */
+.changelog-list {
+  display: grid;
+  grid-template-columns: repeat(var(--framework-inner-span-cells), var(--grid-unit));
+  column-gap: 0;
+  row-gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.changelog-list > .changelog-entry {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: calc(var(--grid-unit) * 6) minmax(0, 1fr);
+  column-gap: var(--space-1);
+  align-items: start;
+}
+
+.changelog-entry .changelog-version {
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  color: #deefff;
+}
+
+[data-bp="mobile"] .changelog-list > .changelog-entry {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-bp="mobile"] .changelog-entry .changelog-version {
+  margin-bottom: var(--space-1);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Motion */
 /* -------------------------------------------------------------------------- */
 .reveal {
@@ -815,6 +855,12 @@ h2 {
 
 .contact-list a,
 .contact-list b {
+  overflow-wrap: anywhere;
+}
+
+/* Same for a long file path in a card (Runtime/Prefabs/NimbusRig.prefab): it must wrap
+   inside the card's cells on a phone, not widen the card off the grid. */
+.framework-card li {
   overflow-wrap: anywhere;
 }
 
