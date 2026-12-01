@@ -7,11 +7,11 @@ export default function FlyByMousePage() {
   return (
     <PageShell
       title="Fly By Mouse — a mouse-aim flight controller for Unity — DataFright"
-      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "FLY_BY_MOUSE=APPROVED" }}
+      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "FLY_BY_MOUSE=PUBLISHED" }}
     >
-      <PageHero title={fbm.name} sub={`${fbm.tagline} ${fbm.inspiredBy}`} current="/fly-by-mouse" />
+      <PageHero title={fbm.name} sub={fbm.tagline} current="/fly-by-mouse" />
 
-      <section className="intro-grid" aria-label="What it is">
+      <section className="intro-grid intro-grid--spec" aria-label="What it is">
         <article className="intro-card">
           <p className="section-tag section-tag--container">SECTION F-A : WHAT IT IS</p>
           <h2>Point where you want to go</h2>
@@ -29,7 +29,7 @@ export default function FlyByMousePage() {
         </article>
 
         <article className="intro-card contact-card">
-          <h2>Spec sheet</h2>
+          <h2>Spec Sheet</h2>
           <ul className="contact-list spec-list">
             <li>
               <span>Version</span>
@@ -47,7 +47,9 @@ export default function FlyByMousePage() {
             </li>
             <li>
               <span>Store</span>
-              <b>{fbm.store}</b>
+              <a href={fbm.storeUrl} target="_blank" rel="noreferrer">
+                {fbm.store}
+              </a>
             </li>
             <li>
               <span>By</span>
@@ -128,15 +130,17 @@ export default function FlyByMousePage() {
           <p className="section-tag section-tag--container">SECTION F-E : RELEASE</p>
           <h2>Status</h2>
           <p>
-            <strong>Approved, not yet published.</strong> The Unity Asset Store team approved Fly By
-            Mouse {fbm.version} on 16 November 2026. It goes on sale as a single paid package, published
-            by DataFright, with a planned launch; the store link will appear here when it does.
+            <strong>Published.</strong> Fly By Mouse {fbm.version} is available on the{" "}
+            <a href={fbm.storeUrl} target="_blank" rel="noreferrer">
+              Unity Asset Store
+            </a>
+            , as a single paid package published by DataFright.
           </p>
           <p>
             What changed in each version is in the <a href="#changelog">changelog</a> below.
           </p>
           <p>
-            Questions before then? <a href="/contact">Get in touch</a>. Already have it and stuck?{" "}
+            Questions? <a href="/contact">Get in touch</a>. Already have it and stuck?{" "}
             <a href="/support">Support</a> lists what to send and the first-flight fixes.
           </p>
         </article>

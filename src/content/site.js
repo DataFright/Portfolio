@@ -10,7 +10,6 @@ export const SITE = {
 }
 
 export const contacts = [
-  { label: "Phone", text: "816 944 7474", href: "tel:+18169447474" },
   { label: "Email", text: SITE.email, href: `mailto:${SITE.email}` },
   // Shown on /contact only (ContactList withSupport); the home card keeps the short list.
   {
@@ -18,6 +17,12 @@ export const contacts = [
     text: SITE.supportEmail,
     href: `mailto:${SITE.supportEmail}`,
     support: true,
+  },
+  {
+    label: "Publisher",
+    text: "DataFright on the Unity Asset Store",
+    href: "https://assetstore.unity.com/publishers/160796",
+    external: true,
   },
   {
     label: "LinkedIn",
@@ -29,6 +34,18 @@ export const contacts = [
     label: "GitHub",
     text: "github.com/DataFright",
     href: "https://github.com/DataFright",
+    external: true,
+  },
+  {
+    label: "Instagram",
+    text: "matthew.j.swaney",
+    href: "https://www.instagram.com/matthew.j.swaney/",
+    external: true,
+  },
+  {
+    label: "YouTube",
+    text: "@DataFright",
+    href: "https://www.youtube.com/@DataFright",
     external: true,
   },
 ]

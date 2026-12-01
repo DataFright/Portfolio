@@ -11,7 +11,7 @@ export default function SupportPage() {
     >
       <PageHero
         title="Support"
-        sub={`Help with Fly By Mouse and BEAN!. I reply within ${SITE.replyWindow}.`}
+        sub={`Help with Fly By Mouse and BEAN! I reply within ${SITE.replyWindow}.`}
         current="/support"
       />
 
@@ -63,7 +63,7 @@ export default function SupportPage() {
         </article>
       </section>
 
-      <section className="intro-grid" aria-label="Fly By Mouse first-flight fixes">
+      <section className="intro-grid intro-grid--spec" aria-label="Fly By Mouse first-flight fixes">
         <article className="intro-card">
           <p className="section-tag section-tag--container">SECTION S-B : FLY BY MOUSE FIXES</p>
           <h2>Fly By Mouse: try these first</h2>
@@ -97,12 +97,12 @@ export default function SupportPage() {
         </article>
       </section>
 
-      <section className="intro-grid" aria-label="BEAN! first-run fixes">
+      <section className="intro-grid intro-grid--spec" aria-label="BEAN! first-run fixes">
         <article className="intro-card">
           <p className="section-tag section-tag--container">SECTION S-C : BEAN! FIXES</p>
           <h2>BEAN!: try these first</h2>
           <p>
-            Most first-run problems are one of these. The package ships twelve docs; the full
+            Most first-run problems are one of these. The package ships fifteen docs; the full
             troubleshooting table, and every warning BEAN! can print, is in doc 09, “Recipes and
             troubleshooting”.
           </p>
@@ -157,8 +157,8 @@ export default function SupportPage() {
             <h3>Not covered</h3>
             <ul>
               <li>Building or integrating your own game around either package.</li>
-              <li>Unity before Unity 6: both need Unity 6 (6000.0) or newer — Fly By Mouse with URP; BEAN! with Built-in, URP or HDRP. Both have been checked on the 6000.7 beta and the Unity 7 alpha; I will look at reports from betas and alphas but cannot promise a fix there.</li>
-              <li>Built players beyond Windows: BEAN! is a development tool; a Windows development build is verified, other platforms are not.</li>
+              <li>Unity before Unity 6: both need Unity 6.0 LTS (6000.0) or newer — Fly By Mouse with URP; BEAN! with Built-in, URP or HDRP. Both have been checked on the 6000.7 beta and the Unity 7 alpha; I will look at reports from betas and alphas but cannot promise a fix there.</li>
+              <li>Built games: BEAN! is a development tool that works only in the Unity Editor; in a built game it does nothing.</li>
             </ul>
           </article>
           <article className="framework-card">

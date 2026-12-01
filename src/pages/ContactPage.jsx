@@ -20,8 +20,10 @@ export default function ContactPage() {
           <h2>Email</h2>
           <p className="intro-line">
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <br />
+            <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
           </p>
-          <p>I reply within {SITE.replyWindow}.</p>
+          <p>Expect replies within {SITE.replyWindow}.</p>
           <p>
             Hiring, collaborating, or just curious about the project? Same address. More about me and
             my other projects is on the <a href="/">home page</a>.

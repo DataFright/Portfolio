@@ -124,10 +124,13 @@ test.describe('Sheet index and required pages', () => {
     await expect(page.getByText('within 3 business days').first()).toBeVisible()
   })
 
-  test('/contact gives a working email link', async ({ page }) => {
+  test('/contact gives a working email link, Instagram and YouTube, and no phone number', async ({ page }) => {
     await page.goto('/contact')
     await expect(page.locator('a[href="mailto:matthew.j.swaney@gmail.com"]').first()).toBeVisible()
     await expect(page.locator('a[href="mailto:support.datafright@proton.me"]').first()).toBeVisible()
+    await expect(page.locator('a[href="https://www.instagram.com/matthew.j.swaney/"]').first()).toBeVisible()
+    await expect(page.locator('a[href="https://www.youtube.com/@DataFright"]').first()).toBeVisible()
+    expect(await page.locator('a[href^="tel:"]').count(), 'no phone link').toBe(0)
   })
 
   test('/privacy is gone', async ({ page }) => {
@@ -135,12 +138,14 @@ test.describe('Sheet index and required pages', () => {
     await expect(page.locator('h1')).toHaveText('Sheet not found')
   })
 
-  test('the product pages do not claim the store link is live', async ({ page }) => {
-    for (const path of ['/fly-by-mouse', '/bean']) {
+  test('the product pages link to their Asset Store listings', async ({ page }) => {
+    for (const [path, url] of [
+      ['/fly-by-mouse', 'https://assetstore.unity.com/packages/tools/game-toolkits/fly-by-mouse-413014'],
+      ['/bean', 'https://assetstore.unity.com/packages/tools/utilities/bean-testing-and-telemetry-tool-417068'],
+    ]) {
       await page.goto(path)
-      await expect(page.getByText('coming soon').first()).toBeVisible()
-      const storeLinks = await page.locator('a[href*="assetstore.unity.com"]').count()
-      expect(storeLinks, `no Asset Store link may appear on ${path} before the listing is live`).toBe(0)
+      await expect(page.locator(`a[href="${url}"]`).first()).toBeVisible()
+      expect(await page.getByText('coming soon').count(), `${path} no longer says coming soon`).toBe(0)
     }
   })
 
@@ -165,7 +170,7 @@ test.describe('Sheet index and required pages', () => {
     await expect(page.locator('.site-nav a[aria-current="page"]')).toHaveAttribute('href', '/bean')
   })
 
-  for (const [path, versions] of [['/fly-by-mouse', ['1.1.1', '1.1.0', '1.0']], ['/bean', ['2.0.0', '1.0.1', '1.0.0']]]) {
+  for (const [path, versions] of [['/fly-by-mouse', ['1.1.1', '1.1.0', '1.0']], ['/bean', ['2.0.1', '2.0.0', '1.0.1', '1.0.0']]]) {
     test(`${path} lists its changelog newest first, one card under the other`, async ({ page }) => {
       await page.setViewportSize({ width: 1400, height: 1000 })
       await page.goto(path)

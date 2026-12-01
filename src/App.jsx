@@ -26,12 +26,12 @@ const projects = [
 |   |   |-- app.js          # Express routes + Socket.IO event handlers (createApp factory)
 |   |   |-- helpers.js      # validateInput, generateCode, buildMemberList, ALLOWED_ICONS
 |   |   |-- errorCodes.js   # ErrorCode constants, ErrorStatus map, makeError()
-|   |   \-- metrics.js      # usage stats endpoint
+|   |   \\-- metrics.js      # usage stats endpoint
 |   |-- tests/              # unit, smoke, function, integration, scenarios, cleanup, metrics
 |   |-- scripts/            # docker-smoke.js, load-test.js
 |   |-- Dockerfile
-|   \-- server.js
-\-- client/
+|   \\-- server.js
+\\-- client/
     |-- src/
     |   |-- components/     # Home, GroupMap, MemberList, GroupCodeOverlay, IconPicker
     |   |-- constants/      # icons.js
@@ -40,13 +40,13 @@ const projects = [
     |   |-- App.jsx         # view router, socket event handlers, notification banner
     |   |-- socket.js       # singleton socket.io-client instance
     |   |-- errorCodes.js   # mirrors server error codes
-    |   \-- main.jsx
+    |   \\-- main.jsx
     |-- cypress/
     |   |-- e2e/            # 17 spec files (105 tests)
-    |   \-- support/        # commands.js, e2e.js
+    |   \\-- support/        # commands.js, e2e.js
     |-- scripts/
-    |   \-- cypress-run.cjs # VS Code-safe Cypress launcher (strips ELECTRON_RUN_AS_NODE)
-    \-- cypress.config.cjs  # Cypress config + cy.task() socket helpers`,
+    |   \\-- cypress-run.cjs # VS Code-safe Cypress launcher (strips ELECTRON_RUN_AS_NODE)
+    \\-- cypress.config.cjs  # Cypress config + cy.task() socket helpers`,
     sections: [
       {
         title: "Concept",
@@ -99,37 +99,37 @@ const projects = [
 |   |-- app/
 |   |   |-- api/
 |   |   |   |-- grade/route.ts      # Resume grading endpoint
-|   |   |   \-- health/route.ts     # Health check endpoint
+|   |   |   \\-- health/route.ts     # Health check endpoint
 |   |   |-- page.tsx                # Main application page
 |   |   |-- layout.tsx              # Root layout with providers
 |   |   |-- loading.tsx             # Loading skeleton
 |   |   |-- error.tsx               # Error boundary page
-|   |   \-- not-found.tsx           # 404 page
+|   |   \\-- not-found.tsx           # 404 page
 |   |-- components/
 |   |   |-- ui/                     # shadcn/ui components
 |   |   |-- theme-provider.tsx      # Theme context provider
 |   |   |-- theme-toggle.tsx        # Dark mode toggle
-|   |   \-- error-boundary.tsx      # Error handling components
+|   |   \\-- error-boundary.tsx      # Error handling components
 |   |-- hooks/
 |   |   |-- use-toast.ts            # Toast notification hook
-|   |   \-- use-mobile.ts           # Mobile detection hook
-|   \-- lib/
+|   |   \\-- use-mobile.ts           # Mobile detection hook
+|   \\-- lib/
 |       |-- errors.ts               # Custom error classes
-|       \-- utils.ts                # Utility functions
+|       \\-- utils.ts                # Utility functions
 |-- cypress/
 |   |-- e2e/                        # E2E test suites (9 specs, 70 tests)
 |   |-- fixtures/                   # Test data and resume PDFs
-|   \-- support/                    # Cypress support files
+|   \\-- support/                    # Cypress support files
 |-- tests/
 |   |-- api/                        # API test suites (13 suites)
 |   |-- load/                       # Load test runner
 |   |-- scripts/                    # Test utility scripts
 |   |-- fixtures/                   # Test PDFs including fake PDFs
-|   \-- reports/                    # Current verification reports
+|   \\-- reports/                    # Current verification reports
 |-- public/
 |   |-- favicon.svg                 # Custom Screenr favicon
-|   \-- sitemap.xml                 # SEO sitemap
-\-- proxy.ts                        # Rate limiting + test mode bypass`,
+|   \\-- sitemap.xml                 # SEO sitemap
+\\-- proxy.ts                        # Rate limiting + test mode bypass`,
     sections: [
       {
         title: "Concept",
@@ -277,7 +277,7 @@ function App() {
   return (
     <PageShell
       title="Matthew Swaney's Portfolio"
-      rail={{ live: "PROJECT_01+02=LIVE // 03=APPROVED // 04=IN_UNITY_REVIEW" }}
+      rail={{ live: "PROJECT_01+02=LIVE // 03+04=PUBLISHED" }}
     >
       <PageHero
         title="Matthew Swaney"
@@ -318,9 +318,9 @@ function App() {
           </p>
           <p>
             I also run DataFright, an indie startup. Its first products are Fly By Mouse, a
-            mouse-aim flight controller for Unity, approved by Unity and getting ready to launch,
-            and BEAN! Testing and Telemetry Tool, which records what a GameObject actually did and
-            checks it, now in Unity&rsquo;s review.
+            mouse-aim flight controller for Unity, and BEAN! Testing and Telemetry Tool, which
+            records what a GameObject actually did and checks it, both available on the Unity
+            Asset Store.
           </p>
         </article>
 

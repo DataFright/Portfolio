@@ -7,20 +7,21 @@ export const bean = {
   name: "BEAN!",
   fullName: "BEAN! Testing and Telemetry Tool",
   codeName: "BEANTT",
-  formerly: "UTI",
+  formerly: "Unity Testing Inspector (UTI)",
   tagline: "Records what a GameObject actually did, and checks it.",
   madeFor: "Made for people, and a natural fit for AI agents.",
   summary:
-    "Attach a Bean Tracker to any GameObject, press Play, and BEAN! captures its position, rotation, the numbers you choose and, if you want, the keys, clicks and mouse movement of the player. Add a Bean Test and it checks the run against what you expected, and says Pass, Fail or Unsubstantiated.",
-  version: "2.0.0",
-  status: "In Unity review",
-  store: "Unity Asset Store — coming soon",
+    "Attach a Bean Tracker to any GameObject, press Play, and BEAN! captures its position, rotation, the numbers you choose and, if you want, the keys, clicks and mouse movement you make while playing it in the Editor. Add a Bean Test and it checks the run against what you expected, and says Pass, Fail or Unsubstantiated.",
+  version: "2.0.1",
+  status: "Published · on the Unity Asset Store",
+  store: "Unity Asset Store",
+  storeUrl: "https://assetstore.unity.com/packages/tools/utilities/bean-testing-and-telemetry-tool-417068",
 
   requirements: [
-    ["Unity", "Unity 6.0 LTS or newer"],
-    ["Built on", "6000.3.21f1"],
-    ["Tested on", "12 editors, 6000.0 to the Unity 7 alpha"],
-    ["Render", "Built-in, URP and HDRP (on the Unity 7 alpha: URP or HDRP)"],
+    ["Requires", "Unity 6.0 LTS (6000.0) or newer"],
+    ["Available on", "6000.0.85f1 · 6000.3.21f1 · 6000.5.6f1 · 6000.6.6f1"],
+    ["Tested on", "6000.0 · 6000.3 · 6000.5 · 6000.6 · 6000.7 beta · Unity 7 alpha"],
+    ["Compatible on", "Built-in, URP and HDRP"],
     ["Packages", "None — Unity's built-in modules only"],
     ["Input", "Either input system; PC keyboard and mouse"],
   ],
@@ -30,8 +31,8 @@ export const bean = {
 |-- Documentation/     # 15 docs, one per area
 |-- Runtime/           # the six components + asmdef
 |-- Editor/            # the Bean Test's Inspector + asmdef
-|-- LICENSE.md         # Asset Store EULA, by reference
-\\-- Third-Party Notices.txt  # states: none`,
+|-- Demo/              # a bare-bones demo scene: press Play
+\\-- LICENSE.md         # Asset Store EULA, by reference`,
 
   // The home card, in the same Concept / Utility / ... shape as the other projects.
   sections: [
@@ -48,7 +49,7 @@ export const bean = {
     {
       title: "Development",
       content:
-        "C# for Unity 6, about 8,800 lines in two assemblies (BEANTT.Runtime, and BEANTT.Editor for the Bean Test's Inspector), with no scenes and no package dependencies. The tracker records; the logger, visualizer, snapshot and Bean Test only read what it captured, so any combination works.",
+        "C# for Unity 6, about 8,900 lines in two assemblies (BEANTT.Runtime, and BEANTT.Editor for the Bean Test's Inspector), plus a bare-bones demo scene and no package dependencies. It works only in the Unity Editor: nothing of it runs in a built game. The tracker records; the logger, visualizer, snapshot and Bean Test only read what it captured, so any combination works.",
     },
     {
       title: "Structure",
@@ -63,13 +64,13 @@ export const bean = {
       title: "Testing",
       column: "side",
       content:
-        "About 690 automated tests (574 Edit Mode, 114 Play Mode), run on 12 Unity editors from 6000.0 to the Unity 7 alpha with Built-in, URP and HDRP: 34 of 36 green, the other two the Unity 7 alpha's own Built-in cameras. A mutation sweep caught all 370 planted faults. Also checked: 7 fresh installs, four players on both netcodes, a Windows build, and a real game.",
+        "About 710 automated tests (596 Edit Mode, 113 Play Mode), run on 12 Unity editors from 6000.0 to the Unity 7 alpha with Built-in, URP and HDRP: 34 of 36 green, the other two the Unity 7 alpha's own Built-in cameras. A mutation sweep caught all 397 planted faults. Also checked: 7 fresh installs, four players on both netcodes, a real game, and a built game, where BEAN! records nothing.",
     },
     {
       title: "Release",
       column: "side",
       content:
-        "Version 2.0.0, in review by the Unity Asset Store team since 20 November 2026; it goes on sale as soon as it is approved. A single paid package, published by DataFright. Named UTI through 1.0.1. The store link will be added here when it is live.",
+        "Version 2.0.1, available on the Unity Asset Store. A single paid package, published by DataFright. Named Unity Testing Inspector (UTI) through 1.0.1.",
     },
   ],
 
@@ -171,7 +172,7 @@ export const bean = {
       src: "/previews/bean-inspector.webp",
       tag: "INSPECTOR",
       title: "Tracker, Visualizer, Logger",
-      caption: "Three Beans on one object, set up in the Inspector. No scene or setup step.",
+      caption: "Three Beans on one object, set up in the Inspector. No setup step.",
       alt: "The Unity Inspector showing Bean Tracker, Bean Visualizer and Bean Logger components on one object.",
       position: "50% 15%",
     },
@@ -214,6 +215,14 @@ export const bean = {
   // The release notes, newest first, in the publisher's words.
   changelog: [
     {
+      version: "2.0.1",
+      notes: [
+        "BEAN! now works only in the Unity Editor: in a built game, release or development, its components stay on your objects but do nothing, and the code that reads input, writes files and takes pictures is not compiled into the build.",
+        "New: a bare-bones demo scene (Assets/BEANTT/Demo/BeanDemo.unity) — press Play and watch a Bean Test pass.",
+        "Play Mode with Domain Reload off is supported. Docs updated.",
+      ],
+    },
+    {
       version: "2.0.0",
       notes: [
         "Renamed BEAN! Testing and Telemetry Tool (was UTI).",
@@ -242,14 +251,14 @@ export const bean = {
 \\-- BeanConfig.txt   # your defaults (optional)`,
 
   inFive: [
-    "Unity 6.0 LTS or newer. Import BEAN!; everything lands in Assets/BEANTT.",
+    "Unity 6.0 LTS (6000.0) or newer. Import BEAN!; everything lands in Assets/BEANTT. To see it work first, open Demo/BeanDemo.unity and press Play.",
     "On a GameObject that moves, Add Component → BEANTT → Bean Tracker, then BEANTT → Bean Logger. Output Targets starts with Csv; tick Html too to read the run by eye.",
     "Press Play and let it move, then press Stop.",
     "Open <project root>/BEANTT/BeanLogs — there is your log and its sidecar. For a pass or a fail, add Bean Test → Add a check → Arrives at a point within a time.",
   ],
 
   notInTheBox:
-    "A scene, sample objects or tests: BEAN! watches your objects, and you add the components. It is a development tool: a Windows development build records, and other platforms' players are not verified. The snapshot needs a graphics device, and on the Unity 7 alpha's Built-in pipeline Unity's own cameras render black, so use URP or HDRP there. The pictures on this page are real captures of BEAN! 2.0, taken in BoxJump (an early game of mine) and in DataFright's own test scenes; none of them is part of the package.",
+    "Sample objects or tests beyond the bare-bones demo scene: BEAN! watches your objects, and you add the components. It is a development tool that works only in the Unity Editor: in a built game it does nothing. The snapshot needs a graphics device, and on the Unity 7 alpha's Built-in pipeline Unity's own cameras render black, so use URP or HDRP there. The pictures on this page are real captures of BEAN! 2.0, taken in BoxJump (an early game of mine) and in DataFright's own test scenes; none of them is part of the package.",
 
   // First-run troubleshooting, from Documentation/09_RECIPES_AND_TROUBLESHOOTING.md.
   firstRunFixes: [

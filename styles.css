@@ -33,6 +33,10 @@
   --intro-main-cells: 33;
   --intro-contact-start: 35;
   --intro-contact-cells: 22;
+  --intro-spec-main-start: 1;
+  --intro-spec-main-cells: 27;
+  --intro-spec-sheet-start: 29;
+  --intro-spec-sheet-cells: 28;
 
   --projects-start: 2;
   --projects-span-cells: 56;
@@ -145,6 +149,17 @@ body {
 /* -------------------------------------------------------------------------- */
 /* Layout */
 /* -------------------------------------------------------------------------- */
+
+/* The foreground drift (blueprint.js) moves .page with a transform, up to 96px either way. A
+   transform pushed down would make the document taller, so dragging the scrollbar fought a page
+   whose length kept changing. Clipping #root vertically keeps the drift visual only: the page
+   scrolls exactly its own length. Nothing visible is lost - .page ends in 96px of padding. */
+#root {
+  overflow-x: visible;
+  overflow-y: clip;
+  overflow-clip-margin: 96px;
+}
+
 .page {
   position: relative;
   display: grid;
@@ -179,6 +194,15 @@ body {
 
 .intro-grid > .contact-card {
   grid-column: var(--intro-contact-start) / span var(--intro-contact-cells);
+}
+
+/* A row whose right card is a spec sheet: the text narrower, the spec sheet wider (blueprint.js). */
+.intro-grid--spec > .intro-card:not(.contact-card) {
+  grid-column: var(--intro-spec-main-start) / span var(--intro-spec-main-cells);
+}
+
+.intro-grid--spec > .contact-card {
+  grid-column: var(--intro-spec-sheet-start) / span var(--intro-spec-sheet-cells);
 }
 
 .grid {
@@ -833,10 +857,7 @@ h2 {
   color: #d5eaff;
 }
 
-/* A label column wide enough for words, for spec-sheet style rows. */
-.contact-list.spec-list li {
-  grid-template-columns: calc(var(--grid-unit) * 4) 1fr;
-}
+/* A label column wide enough for words, for spec-sheet style rows (its width: below). */
 
 .contact-list b {
   color: #e6f2ff;
@@ -849,8 +870,10 @@ h2 {
   grid-template-columns: var(--contact-label-span) minmax(0, 1fr);
 }
 
+/* Spec-sheet rows: a 5-cell label column ("Compatible on" needs 4.5 cells at any grid size,
+   since type scales with the grid). */
 .contact-list.spec-list li {
-  grid-template-columns: calc(var(--grid-unit) * 4) minmax(0, 1fr);
+  grid-template-columns: calc(var(--grid-unit) * 5) minmax(0, 1fr);
 }
 
 .contact-list a,

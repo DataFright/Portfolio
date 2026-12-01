@@ -7,17 +7,17 @@ export const flyByMouse = {
   tagline: "A mouse-aim flight controller for Unity.",
   summary:
     "You move an aim point, and an autopilot flies the aircraft to it — banking to turn, protecting the airframe from over-stressing itself, coordinating its own rudder. Point where you want to go, and it goes there.",
-  inspiredBy: "Inspired by War Thunder-style mouse aim.",
   version: "1.1.1",
-  status: "Approved by Unity · not yet published",
-  store: "Unity Asset Store — coming soon",
+  status: "Published · on the Unity Asset Store",
+  store: "Unity Asset Store",
+  storeUrl: "https://assetstore.unity.com/packages/tools/game-toolkits/fly-by-mouse-413014",
 
   requirements: [
-    ["Unity", "Unity 6 — 6000.0 or newer"],
-    ["Built on", "6000.3.21f1"],
+    ["Requires", "Unity 6.0 LTS (6000.0) or newer"],
+    ["Available on", "6000.0.85f1 · 6000.3.21f1 · 6000.5.6f1 · 6000.6.6f1"],
     ["Tested on", "6000.0 · 6000.3 · 6000.5 · 6000.6 · 6000.7 beta · Unity 7 alpha"],
-    ["Render", "URP"],
-    ["Input", "Input System package"],
+    ["Compatible on", "URP"],
+    ["Input", "PC keyboard and mouse; the Input System package"],
     ["Step", "Fixed timestep 0.02 s (Unity default)"],
   ],
 
@@ -88,7 +88,7 @@ export const flyByMouse = {
     {
       title: "Concept",
       content:
-        "A mouse-aim flight controller for Unity. The mouse never touches the control surfaces: it moves an aim point, and an autopilot — the instructor — flies the aircraft to it. The camera follows the aim, not the aircraft, so it stays calm while the aircraft works hard. Inspired by War Thunder-style mouse aim.",
+        "A mouse-aim flight controller for Unity. The mouse never touches the control surfaces: it moves an aim point, and an autopilot — the instructor — flies the aircraft to it. The camera follows the aim, not the aircraft, so it stays calm while the aircraft works hard.",
     },
     {
       title: "Utility",
@@ -98,7 +98,7 @@ export const flyByMouse = {
     {
       title: "Development",
       content:
-        "C# for Unity 6 (6000.0 or newer), with URP and the Input System. Five assembly definitions (Runtime, HUD, Combat, AI, Game). Airframe, handling and environment are three separate ScriptableObjects, so one aircraft can fly very differently in different worlds.",
+        "C# for Unity 6.0 LTS (6000.0) or newer, with URP and the Input System. Five assembly definitions (Runtime, HUD, Combat, AI, Game). Airframe, handling and environment are three separate ScriptableObjects, so one aircraft can fly very differently in different worlds.",
     },
     {
       title: "Structure",
@@ -119,7 +119,7 @@ export const flyByMouse = {
       title: "Release",
       column: "side",
       content:
-        "Version 1.1.1, approved by the Unity Asset Store team on 16 November 2026 and not yet published: the launch is being planned. A single paid package, published by DataFright. The store link will be added here when it goes on sale.",
+        "Version 1.1.1, approved by the Unity Asset Store team on 16 November 2026 and available on the Unity Asset Store. A single paid package, published by DataFright.",
     },
   ],
 
@@ -176,7 +176,7 @@ export const flyByMouse = {
   ],
 
   flyInFive: [
-    "Unity 6 (6000.0 or newer), URP and the Input System package, with Active Input Handling set to Input System Package (New) or Both.",
+    "Unity 6.0 LTS (6000.0) or newer, URP and the Input System package, with Active Input Handling set to Input System Package (New) or Both.",
     "Open Scenes/FirstFlight.unity and press Play — or, in a scene of your own, delete its Main Camera (the rig brings its own) and drag in Runtime/Prefabs/FlightRig.prefab.",
     "Click in the Game view and move the mouse. Esc pauses.",
     "For space, drag in Runtime/Prefabs/NimbusRig.prefab in place of FlightRig.",

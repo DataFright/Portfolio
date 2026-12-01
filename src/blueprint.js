@@ -95,6 +95,12 @@ function makeDesktop() {
   const introGap          = contentSpan - introMainCells - introContactCells   // 1
   const introContactStart = introMainCells + introGap + 1                       // 35
 
+  // Intro with a spec sheet (.intro-grid--spec): [27 text][1 gap][28 spec sheet] = 56 ✓
+  // The spec sheet's rows (Available on, Tested on) are long, so it gets the wider side.
+  const specMainCells   = 27
+  const specSheetCells  = contentSpan - specMainCells - introGap               // 28
+  const specSheetStart  = specMainCells + introGap + 1                         // 29
+
   // Projects: [25][2 gap][25] = 52 ✓
   const { itemSpan: projCells, starts: [pLeft, pRight] } = distribute(contentSpan, 2, 2)
 
@@ -115,6 +121,8 @@ function makeDesktop() {
       start: contentStart, span: contentSpan,
       main:    { start: 1,                span: introMainCells },
       contact: { start: introContactStart, span: introContactCells },
+      specMain:  { start: 1,              span: specMainCells },
+      specSheet: { start: specSheetStart, span: specSheetCells },
     },
     projects: {
       start: contentStart, span: contentSpan,
@@ -299,6 +307,13 @@ function applyLayout(L, cell = BASE_CELL) {
   set('--intro-main-cells',    L.intro.main.span)
   set('--intro-contact-start', L.intro.contact.start)
   set('--intro-contact-cells', L.intro.contact.span)
+  // Spec-sheet rows: their own split on desktop; stacked like the plain intro elsewhere.
+  const specMain  = L.intro.specMain  || L.intro.main
+  const specSheet = L.intro.specSheet || L.intro.contact
+  set('--intro-spec-main-start',  specMain.start)
+  set('--intro-spec-main-cells',  specMain.span)
+  set('--intro-spec-sheet-start', specSheet.start)
+  set('--intro-spec-sheet-cells', specSheet.span)
 
   // Project cards
   set('--projects-start',      L.projects.start)
@@ -329,7 +344,6 @@ const driftState = {
   offset: 0,
   velocity: 0,
   driftRaf: null,
-  lastScrollY: 0,
 }
 
 function clamp(value, min, max) {
@@ -482,36 +496,21 @@ export function initBlueprint() {
     ensureForegroundDriftLoop()
   }
 
-  function onScroll() {
-    if (isMobileViewport()) return
-
-    const nextScrollY = window.scrollY
-    const deltaY = nextScrollY - driftState.lastScrollY
-    driftState.lastScrollY = nextScrollY
-
-    if (deltaY === 0) return
-
-    // Actual page movement adds a softer correction layer on top of wheel input.
-    driftState.offset += clamp(deltaY * 0.07, -5, 5)
-    driftState.offset = clamp(driftState.offset, -96, 96)
-    driftState.velocity += clamp(deltaY * 0.038, -2.8, 2.8)
-    ensureForegroundDriftLoop()
-  }
+  // The drift answers the wheel (and trackpad) only. Scrolling by the scrollbar, the keyboard or
+  // a link jump moves the page and nothing else, so dragging the scrollbar never sets off the
+  // bounce; and #root clips the drift (styles.css), so the bounce never changes the scroll length.
 
   // Apply synchronously on first call so CSS vars are set before first paint
   const initial = resolveGeometry(window.innerWidth)
   applyLayout(initial.layout, initial.cell)
-  driftState.lastScrollY = window.scrollY
   document.documentElement.style.setProperty('--foreground-drift-y', '0px')
 
   window.addEventListener('resize', onResize, { passive: true })
   window.addEventListener('wheel', onWheel, { passive: true })
-  window.addEventListener('scroll', onScroll, { passive: true })
 
   return function cleanup() {
     window.removeEventListener('resize', onResize)
     window.removeEventListener('wheel', onWheel)
-    window.removeEventListener('scroll', onScroll)
     if (layoutRaf) cancelAnimationFrame(layoutRaf)
     if (driftState.driftRaf) cancelAnimationFrame(driftState.driftRaf)
   }

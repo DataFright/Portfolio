@@ -7,11 +7,11 @@ export default function BeanPage() {
   return (
     <PageShell
       title="BEAN! Testing and Telemetry Tool, for Unity — DataFright"
-      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "BEAN!=IN_UNITY_REVIEW" }}
+      rail={{ prod: "DATAFRIGHT", self: "_INDIE STARTUP", live: "BEAN!=PUBLISHED" }}
     >
       <PageHero title={bean.fullName} sub={`${bean.tagline} ${bean.madeFor}`} current="/bean" />
 
-      <section className="intro-grid" aria-label="What it is">
+      <section className="intro-grid intro-grid--spec" aria-label="What it is">
         <article className="intro-card">
           <p className="section-tag section-tag--container">SECTION BN-A : WHAT IT IS</p>
           <h2>See what actually happened, then check it</h2>
@@ -30,7 +30,7 @@ export default function BeanPage() {
         </article>
 
         <article className="intro-card contact-card">
-          <h2>Spec sheet</h2>
+          <h2>Spec Sheet</h2>
           <ul className="contact-list spec-list">
             <li>
               <span>Version</span>
@@ -48,7 +48,9 @@ export default function BeanPage() {
             </li>
             <li>
               <span>Store</span>
-              <b>{bean.store}</b>
+              <a href={bean.storeUrl} target="_blank" rel="noreferrer">
+                {bean.store}
+              </a>
             </li>
             <li>
               <span>By</span>
@@ -139,11 +141,11 @@ export default function BeanPage() {
         <p className="section-tag section-tag--container">SECTION BN-E : IN THE BOX</p>
         <div className="framework-head">
           <p className="eyebrow">What you get</p>
-          <h2>Six components, no scene</h2>
+          <h2>Six components and a bare-bones demo</h2>
           <p>
             A tracker that records, small readers that turn what it captured into a log, a live trail
-            and a picture, and a Bean Test that checks it. Use any combination; fifteen docs ship with
-            it.
+            and a picture, and a Bean Test that checks it. Use any combination; fifteen docs and a
+            demo scene to press Play in ship with it.
           </p>
         </div>
 
@@ -183,15 +185,17 @@ export default function BeanPage() {
           <p className="section-tag section-tag--container">SECTION BN-G : RELEASE</p>
           <h2>Status</h2>
           <p>
-            <strong>{bean.status}.</strong> {bean.fullName} {bean.version} is with the Unity Asset
-            Store team for review. When it is approved it goes on sale straight away, as a single paid
-            package published by DataFright, and the store link will appear here.
+            <strong>Published.</strong> {bean.fullName} {bean.version} is available on the{" "}
+            <a href={bean.storeUrl} target="_blank" rel="noreferrer">
+              Unity Asset Store
+            </a>
+            , as a single paid package published by DataFright.
           </p>
           <p>
             What changed in each version is in the <a href="#changelog">changelog</a> below.
           </p>
           <p>
-            Questions before then? <a href="/contact">Get in touch</a>. Already have it and stuck?{" "}
+            Questions? <a href="/contact">Get in touch</a>. Already have it and stuck?{" "}
             <a href="/support">Support</a> lists what to send and the first-run fixes.
           </p>
         </article>
@@ -214,7 +218,7 @@ export default function BeanPage() {
       <Changelog
         product={bean}
         tag="SECTION BN-H : CHANGELOG"
-        intro="What changed in each version, newest first. Versions before 2.0.0 were named UTI."
+        intro="What changed in each version, newest first. Versions before 2.0.0 were named Unity Testing Inspector (UTI)."
       />
     </PageShell>
   )
