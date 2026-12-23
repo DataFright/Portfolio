@@ -291,7 +291,7 @@ function App() {
         annotation="SECTION B1 : PROJECT_3 // FEATURED"
         href="/fly-by-mouse"
         focus="Focus Type: Unity tool, mouse-aim flight controller"
-        chips={[`v${flyByMouse.version}`, "Unity 6 · URP · Input System", flyByMouse.status]}
+        chips={[`v${flyByMouse.version}`, "Unity 6 · Built-in · URP · HDRP", flyByMouse.status]}
       />
 
       <FeaturedProject

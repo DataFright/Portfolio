@@ -170,7 +170,7 @@ test.describe('Sheet index and required pages', () => {
     await expect(page.locator('.site-nav a[aria-current="page"]')).toHaveAttribute('href', '/bean')
   })
 
-  for (const [path, versions] of [['/fly-by-mouse', ['1.1.1', '1.1.0', '1.0']], ['/bean', ['2.0.1', '2.0.0', '1.0.1', '1.0.0']]]) {
+  for (const [path, versions] of [['/fly-by-mouse', ['1.2.0', '1.1.1', '1.1.0', '1.0']], ['/bean', ['2.0.1', '2.0.0', '1.0.1', '1.0.0']]]) {
     test(`${path} lists its changelog newest first, one card under the other`, async ({ page }) => {
       await page.setViewportSize({ width: 1400, height: 1000 })
       await page.goto(path)

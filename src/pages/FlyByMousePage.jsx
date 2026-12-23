@@ -90,7 +90,7 @@ export default function FlyByMousePage() {
           <h2>The pieces of a flyable game</h2>
           <p>
             One drag-in prefab, a scene to press Play in, the three-asset data model that makes
-            aircraft and worlds configuration rather than code, and twelve docs that ship with it.
+            aircraft and worlds configuration rather than code, and thirteen docs that ship with it.
           </p>
         </div>
 

@@ -68,7 +68,7 @@ export default function SupportPage() {
           <p className="section-tag section-tag--container">SECTION S-B : FLY BY MOUSE FIXES</p>
           <h2>Fly By Mouse: try these first</h2>
           <p>
-            Most first-flight problems are one of these. The package ships twelve docs; the full
+            Most first-flight problems are one of these. The package ships thirteen docs; the full
             troubleshooting table is in <code>Documentation/01_FLIGHT_RIG.md</code>.
           </p>
           <ul>

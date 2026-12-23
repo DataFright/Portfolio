@@ -1,5 +1,5 @@
 // Fly By Mouse facts. Every line here is checkable against the package's own
-// docs (Assets/FlightControls/START_HERE.md, CHANGELOG.md and Documentation/01–12) — if
+// docs (Assets/FlightControls/START_HERE.md, CHANGELOG.md and Documentation/01–13) — if
 // the product changes, change it here and both the home card and /fly-by-mouse follow.
 
 export const flyByMouse = {
@@ -7,7 +7,7 @@ export const flyByMouse = {
   tagline: "A mouse-aim flight controller for Unity.",
   summary:
     "You move an aim point, and an autopilot flies the aircraft to it — banking to turn, protecting the airframe from over-stressing itself, coordinating its own rudder. Point where you want to go, and it goes there.",
-  version: "1.1.1",
+  version: "1.2.0",
   status: "Published · on the Unity Asset Store",
   store: "Unity Asset Store",
   storeUrl: "https://assetstore.unity.com/packages/tools/game-toolkits/fly-by-mouse-413014",
@@ -15,8 +15,8 @@ export const flyByMouse = {
   requirements: [
     ["Requires", "Unity 6.0 LTS (6000.0) or newer"],
     ["Available on", "6000.0.85f1 · 6000.3.21f1 · 6000.5.6f1 · 6000.6.6f1"],
-    ["Tested on", "6000.0 · 6000.3 · 6000.5 · 6000.6 · 6000.7 beta · Unity 7 alpha"],
-    ["Compatible on", "URP"],
+    ["Tested on", "6000.0 · 6000.3 · 6000.5 · 6000.6, each on Built-in, URP and HDRP"],
+    ["Compatible on", "Built-in · URP · HDRP"],
     ["Input", "PC keyboard and mouse; the Input System package"],
     ["Step", "Fixed timestep 0.02 s (Unity default)"],
   ],
@@ -24,7 +24,7 @@ export const flyByMouse = {
   structure: `Assets/FlightControls/
 |-- START_HERE.md      # master doc: what ships, where to read next
 |-- CHANGELOG.md       # each version, and the Unity versions tested
-|-- Documentation/     # 12 docs, one per area
+|-- Documentation/     # 13 docs, one per area
 |-- Scenes/            # FirstFlight.unity: open it, press Play
 |-- Runtime/           # flight core, aim rig, input, config types
 |   \\-- Prefabs/       # FlightRig, NimbusRig, Aircraft skeleton
@@ -32,10 +32,12 @@ export const flyByMouse = {
 |-- HUD/               # FlightHud
 |-- AI/                # EnemyPilot, EnemySquadron
 |-- Game/              # pause, respawn, play-area bounds
+|-- Editor/            # the render-pipeline setup (editor only)
+|-- RenderPipelines/   # the ground and FirstFlight for Built-in, URP, HDRP
 |-- Configs/           # Earth + trainer handling, and Space
 \\-- Models/            # the trainer and the Nimbus`,
 
-  // Captures of 1.1.1, shown on /fly-by-mouse. The trainer and the Nimbus are the two aircraft
+  // Captures of 1.1.1 in URP (1.2.0 flies the same), shown on /fly-by-mouse. The trainer and the Nimbus are the two aircraft
   // that ship in the package; the scenes they fly in are DataFright's own demo scenes, which do
   // not (notInTheBox says so). Files live in public/previews/.
   shots: [
@@ -98,7 +100,7 @@ export const flyByMouse = {
     {
       title: "Development",
       content:
-        "C# for Unity 6.0 LTS (6000.0) or newer, with URP and the Input System. Five assembly definitions (Runtime, HUD, Combat, AI, Game). Airframe, handling and environment are three separate ScriptableObjects, so one aircraft can fly very differently in different worlds.",
+        "C# for Unity 6.0 LTS (6000.0) or newer, on the Built-in Render Pipeline, URP or HDRP, with the Input System. Five runtime assembly definitions (Runtime, HUD, Combat, AI, Game) and an editor-only one that fits the package to the project's render pipeline on import. Airframe, handling and environment are three separate ScriptableObjects, so one aircraft can fly very differently in different worlds.",
     },
     {
       title: "Structure",
@@ -106,20 +108,21 @@ export const flyByMouse = {
         ["Runtime/", "flight core, aim rig, input, config types, FlightRig and NimbusRig prefabs"],
         ["Combat/", "gun, health, crash death, tracers, impacts, explosions"],
         ["HUD/ · AI/ · Game/", "flight HUD, basic enemy AI, pause / respawn / play bounds"],
-        ["Scenes/ · Documentation/", "FirstFlight.unity, and 12 docs plus START_HERE.md"],
+        ["Scenes/ · Documentation/", "FirstFlight.unity, and 13 docs plus START_HERE.md"],
+        ["RenderPipelines/ · Editor/", "the ground and FirstFlight for Built-in, URP and HDRP, and the editor-only setup that installs the right ones"],
       ],
     },
     {
       title: "Testing",
       column: "side",
       content:
-        "279 automated tests (44 Edit Mode, 235 Play Mode) that fly the real rig with simulated keyboard and mouse input. For 1.1.1 the package was imported into a fresh project on seven Unity versions, 6000.0 to the Unity 7 alpha, and passed the full suite on each. A packaging audit checks every asset reference points at a file that ships.",
+        "306 automated tests (59 Edit Mode, 247 Play Mode) that fly the real rig with simulated keyboard and mouse input. For 1.2.0 the package was imported into fresh projects on Unity 6000.0, 6000.3, 6000.5 and 6000.6, each on the Built-in Render Pipeline, URP and HDRP, and passed the full suite on all twelve, identical test by test. A packaging audit checks every asset reference points at a file that ships.",
     },
     {
       title: "Release",
       column: "side",
       content:
-        "Version 1.1.1, approved by the Unity Asset Store team on 16 November 2026 and available on the Unity Asset Store. A single paid package, published by DataFright.",
+        "Version 1.2.0, approved by the Unity Asset Store team on 23 December 2026 and available on the Unity Asset Store, for Built-in, URP and HDRP. A single paid package, published by DataFright.",
     },
   ],
 
@@ -168,15 +171,15 @@ export const flyByMouse = {
     {
       title: "Built to extend",
       items: [
-        "Five assembly definitions: Runtime, HUD, Combat, AI and Game.",
-        "Twelve docs and a master START_HERE page ship inside the package.",
-        "Open Scenes/FirstFlight.unity and press Play, or drag FlightRig.prefab into a scene of your own.",
+        "Built-in, URP and HDRP: the package sets itself up for your project's render pipeline when you import it.",
+        "Five runtime assembly definitions (Runtime, HUD, Combat, AI, Game), and an editor-only setup that never ships in a build.",
+        "Thirteen docs and a master START_HERE page ship inside the package.",
       ],
     },
   ],
 
   flyInFive: [
-    "Unity 6.0 LTS (6000.0) or newer, URP and the Input System package, with Active Input Handling set to Input System Package (New) or Both.",
+    "Unity 6.0 LTS (6000.0) or newer, on the Built-in Render Pipeline, URP or HDRP, and the Input System package, with Active Input Handling set to Input System Package (New) or Both.",
     "Open Scenes/FirstFlight.unity and press Play — or, in a scene of your own, delete its Main Camera (the rig brings its own) and drag in Runtime/Prefabs/FlightRig.prefab.",
     "Click in the Game view and move the mouse. Esc pauses.",
     "For space, drag in Runtime/Prefabs/NimbusRig.prefab in place of FlightRig.",
@@ -185,6 +188,19 @@ export const flyByMouse = {
   // The release notes, newest first, in the publisher's words (one item per sentence or
   // heading). The full notes ship in the package as CHANGELOG.md.
   changelog: [
+    {
+      version: "1.2.0",
+      notes: [
+        "Works out of the box on the Built-in Render Pipeline, URP and HDRP.",
+        "It sets itself up: on import, the package detects your project's render pipeline (Built-in, URP or HDRP) and fits the ground material and FirstFlight scene to it, with one console line saying so. Nothing to configure.",
+        "Each pipeline gets its own ground material. HDRP also gets its own FirstFlight, with a volume for its sky, fog and exposure.",
+        "The combat effects draw on every pipeline.",
+        "Unity no longer installs URP with the package: Built-in and HDRP projects get only the Input System and uGUI.",
+        "Removed: the white outline around hits on aircraft.",
+        "New doc, 13_RENDER_PIPELINES: what the package changes, and why a few things look slightly different on each pipeline.",
+        "Tested on Unity 6000.0, 6000.3, 6000.5 and 6000.6, each on Built-in, URP and HDRP. How it flies is unchanged.",
+      ],
+    },
     {
       version: "1.1.1",
       notes: [
@@ -214,7 +230,7 @@ export const flyByMouse = {
   ],
 
   notInTheBox:
-    "A level or terrain, a ground you can crash into, an enemy prefab, other planets. There is no take-off or landing — the ground is something you crash into. The included scene's grid ground is only a picture: the package cannot bring the Ground tag with it, so you create it and tag your own ground. The pictures on this page are real captures of 1.1.1's trainer and Nimbus, flown in DataFright's own demo scenes; those scenes are not part of the package.",
+    "A level or terrain, a ground you can crash into, an enemy prefab, other planets. There is no take-off or landing — the ground is something you crash into. The included scene's grid ground is only a picture: the package cannot bring the Ground tag with it, so you create it and tag your own ground. The pictures on this page are real captures of the trainer and Nimbus (1.1.1, in URP; 1.2.0 flies the same), flown in DataFright's own demo scenes; those scenes are not part of the package.",
 
   // First-flight troubleshooting, from Documentation/01_FLIGHT_RIG.md §6.
   firstFlightFixes: [
@@ -224,5 +240,6 @@ export const flyByMouse = {
     ["It immediately turns round after Play", "You rotated the aircraft instead of the rig root."],
     ["Flying into the ground does nothing (Tag: Ground is not defined.)", "The Ground tag is missing, or not assigned to your ground. The included scene's ground has no collider on purpose."],
     ["No cursor and no way out in the editor", "Press Esc — it pauses and unlocks the cursor."],
+    ["The ground draws bright pink", "Its material is for another render pipeline. The package fits it to your project's pipeline when the editor loads; the console says so in a Fly By Mouse: line."],
   ],
 }
