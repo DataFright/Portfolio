@@ -40,7 +40,7 @@ function usage() {
   console.log(`Usage:
   node scripts/tracking-query.mjs dashboard [--days=183] [--open=false]
   node scripts/tracking-query.mjs people [--days=183]
-  node scripts/tracking-query.mjs name <visitor id> "Name" [--known]
+  node scripts/tracking-query.mjs name <visitor id> "Name"
   node scripts/tracking-query.mjs summary [--days=7]
   node scripts/tracking-query.mjs recent [--limit=50]
   node scripts/tracking-query.mjs candidates [--days=14] [--limit=25]
@@ -343,7 +343,7 @@ async function main() {
 
   if (command === 'dashboard') return visitors.dashboard(request, ROOT_DIR, options)
   if (command === 'people') return visitors.people(request, ROOT_DIR, options)
-  if (command === 'name') return visitors.name(request, ROOT_DIR, values, options)
+  if (command === 'name') return visitors.name(request, ROOT_DIR, values)
 
   if (command === 'summary') {
     const days = options.days || '7'

@@ -13,10 +13,10 @@ const CLICKS_SINCE = Date.UTC(2026, 11, 29, 18)
 
 const kindOf = visitor => {
   if (visitor.verdict === 'unsure') return 'unsure'
-  return visitor.known ? 'known' : 'new'
+  return visitor.name ? 'named' : 'new'
 }
 
-export function buildDashboard(visitors, { generatedAt, people = {} }) {
+export function buildDashboard(visitors, { generatedAt }) {
   const starts = verdict => visitors.filter(v => v.verdict === verdict).flatMap(v => v.visits.map(visit => visit.start))
   const data = {
     generatedAt,
@@ -27,7 +27,7 @@ export function buildDashboard(visitors, { generatedAt, people = {} }) {
     visitors: visitors.filter(v => v.verdict === 'person' || v.verdict === 'unsure').map(v => ({
       id: v.id,
       name: v.name,
-      kind: kindOf({ ...v, known: people[v.id]?.known === true }),
+      kind: kindOf(v),
       device: v.device,
       network: v.network,
       places: v.places,

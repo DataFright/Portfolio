@@ -226,10 +226,10 @@ npm run tracking:people
 
 `tracking:dashboard` builds a report page and opens it. `tracking:people` prints the same visitors in the terminal. Both sort visitors into people, not sure, bots and the site owner, and show each visit's pages, time per page, scrolling and clicks. "About" marks times worked out from older data, before pages reported their own active time.
 
-Name a visitor with the id shown in the report. Add `--known` for people you know:
+Name a visitor with the id shown in the report. Only do this when you know who it was; a city or a phone model does not identify anyone:
 
 ```bash
-npm run tracking:name -- 1a2b3c4d "Alex" --known
+npm run tracking:name -- 1a2b3c4d "Alex"
 ```
 
 Names, owner settings and reports are saved in `tracking-private/`, which git ignores. Never commit or publish that folder. To leave your own visits out, set your network and city in `tracking-private/people.json`:

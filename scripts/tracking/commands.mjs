@@ -75,10 +75,10 @@ export async function people(request, root, options) {
 }
 
 export async function dashboard(request, root, options) {
-  const { visitors, config, generatedAt } = await load(request, root, Number(options.days) || DEFAULT_DAYS)
+  const { visitors, generatedAt } = await load(request, root, Number(options.days) || DEFAULT_DAYS)
   mkdirSync(privateDir(root), { recursive: true })
   const file = path.join(privateDir(root), 'visitors.html')
-  writeFileSync(file, buildDashboard(visitors, { generatedAt, people: config.people }))
+  writeFileSync(file, buildDashboard(visitors, { generatedAt }))
   console.log(`Report saved: ${file}`)
 
   if (options.open !== 'false' && process.platform === 'win32') {
@@ -86,9 +86,9 @@ export async function dashboard(request, root, options) {
   }
 }
 
-export async function name(request, root, [idStart, label], options) {
+export async function name(request, root, [idStart, label]) {
   if (!idStart || !label) {
-    console.error('Usage: npm run tracking:name -- <visitor id> "Name" [--known]')
+    console.error('Usage: npm run tracking:name -- <visitor id> "Name"')
     process.exitCode = 1
     return
   }
@@ -100,7 +100,7 @@ export async function name(request, root, [idStart, label], options) {
     return
   }
   const config = readConfig(root)
-  config.people[matches[0].id] = { name: label, ...('known' in options ? { known: true } : {}) }
+  config.people[matches[0].id] = { name: label }
   saveConfig(root, config)
   console.log(`Saved: ${plain(matches[0].id).slice(0, 8)} is now "${label}".`)
 }

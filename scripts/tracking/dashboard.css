@@ -2,14 +2,14 @@
   color-scheme: light;
   --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
   --line: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11, 11, 11, 0.10);
-  --new: #257de0; --known: #f47230; --unsure: #00b894;
+  --new: #257de0; --named: #f47230; --unsure: #00b894;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
     --line: #303030; --axis: #474747; --ring: rgba(255, 255, 255, 0.10);
-    --new: #338ced; --known: #e76624; --unsure: #00a888;
+    --new: #338ced; --named: #e76624; --unsure: #00a888;
   }
 }
 * { box-sizing: border-box; }
@@ -42,7 +42,7 @@ h2 + p.small { margin-bottom: 10px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
 .new { background: var(--new); fill: var(--new); }
-.known { background: var(--known); fill: var(--known); }
+.named { background: var(--named); fill: var(--named); }
 .unsure { background: var(--unsure); fill: var(--unsure); }
 
 .plot { position: relative; }

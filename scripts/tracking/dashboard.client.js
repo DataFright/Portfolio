@@ -3,9 +3,9 @@
 const DATA = JSON.parse(document.getElementById('data').textContent)
 const DAY = 86_400_000
 const KINDS = [
-  { key: 'new', label: 'New people', one: 'New person' },
-  { key: 'known', label: 'People you know', one: 'Someone you know' },
-  { key: 'unsure', label: 'Not sure', one: 'Not sure' },
+  { key: 'new', label: 'Not identified' },
+  { key: 'named', label: 'Named by you' },
+  { key: 'unsure', label: 'Person or bot, not sure' },
 ]
 const RANGES = [[7, '7 days'], [30, '30 days'], [90, '90 days'], [183, '6 months']]
 const state = { days: 183, unsure: true }
@@ -88,14 +88,14 @@ function tiles({ people, visits, bots, mine }) {
   const timed = visits.filter(v => v.timing !== 'short')
   const typical = median(timed.map(v => v.ms))
   const clicks = visits.reduce((sum, v) => sum + v.pages.reduce((n, p) => n + p.clicks.length, 0), 0)
-  const fresh = people.filter(v => v.kind === 'new').length
+  const named = people.filter(v => v.name).length
   const tile = (label, value, note, hero) => el('div', { class: 'card' },
     el('p', { class: 'muted small' }, label),
     el('p', { class: `tile-value${hero ? ' hero' : ''}` }, value),
     el('p', { class: 'muted small' }, note))
   return [
     el('div', { class: 'tiles' },
-      tile(state.unsure ? 'People and maybes' : 'People', String(people.length), `${fresh} you may not know`, true),
+      tile(state.unsure ? 'People and maybes' : 'People', String(people.length), `${named} named by you`, true),
       tile('Visits', String(visits.length), `${visits.filter(v => v.pages.length > 1).length} opened more than one page`),
       tile('Typical visit', typical == null ? '–' : clock(typical), `${visits.length - timed.length} more were too short to time`),
       tile('Links clicked', String(clicks), `Recorded since ${shortDay(DATA.clicksSince)}`)),
@@ -112,7 +112,7 @@ function buckets(since) {
   while (day.getTime() <= DATA.generatedAt) {
     const start = day.getTime()
     day.setDate(day.getDate() + (weekly ? 7 : 1))
-    out.push({ start, end: day.getTime(), new: 0, known: 0, unsure: 0 })
+    out.push({ start, end: day.getTime(), new: 0, named: 0, unsure: 0 })
   }
   return { weekly, list: out }
 }
@@ -134,7 +134,7 @@ function chart({ visits, since }) {
     const plotH = box.height - box.top - box.bottom
     const slot = (width - box.left - box.right) / list.length
     const barW = Math.min(24, Math.max(3, slot * 0.66))
-    const peak = Math.max(1, ...list.map(b => b.new + b.known + b.unsure))
+    const peak = Math.max(1, ...list.map(b => b.new + b.named + b.unsure))
     const step = Math.max(1, Math.ceil(peak / 4))
     const top = Math.ceil(peak / step) * step
     const y = value => box.top + plotH * (1 - value / top)
@@ -196,7 +196,7 @@ function chart({ visits, since }) {
     el('details', { class: 'twin small' }, el('summary', { class: 'muted' }, 'Show as a table'),
       table(
         [{ label: weekly ? 'Week of' : 'Day' }, ...shown.map(k => ({ label: k.label, num: true }))],
-        list.filter(b => b.new + b.known + b.unsure).map(b => [shortDay(b.start), ...shown.map(k => b[k.key])]),
+        list.filter(b => b.new + b.named + b.unsure).map(b => [shortDay(b.start), ...shown.map(k => b[k.key])]),
         'No visits in this range.')))
 }
 
@@ -251,7 +251,7 @@ function personRow(person) {
   const visits = [...person.visits].sort((a, b) => b.start - a.start)
   const total = visits.reduce((sum, v) => sum + v.ms, 0)
   const measured = visits.every(v => v.timing === 'measured')
-  const kind = KINDS.find(k => k.key === person.kind).one
+  const kind = KINDS.find(k => k.key === person.kind).label
   const spent = total ? `${measured ? '' : 'about '}${clock(total)} in total` : 'under 30s'
 
   return el('details', { class: 'person' },
