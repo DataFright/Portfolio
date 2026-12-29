@@ -6,6 +6,10 @@ Thumbs.db
 .env.local
 tracking.env
 
+# Visitor names and reports. This repository is public: never commit these.
+tracking-private/
+tracking-worker/.wrangler/
+
 test-results/
 playwright-report/
 .claude/

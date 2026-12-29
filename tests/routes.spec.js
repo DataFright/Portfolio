@@ -126,11 +126,20 @@ test.describe('Sheet index and required pages', () => {
 
   test('/contact gives a working email link, Instagram and YouTube, and no phone number', async ({ page }) => {
     await page.goto('/contact')
-    await expect(page.locator('a[href="mailto:matthew.j.swaney@gmail.com"]').first()).toBeVisible()
     await expect(page.locator('a[href="mailto:support.datafright@proton.me"]').first()).toBeVisible()
     await expect(page.locator('a[href="https://www.instagram.com/matthew.j.swaney/"]').first()).toBeVisible()
     await expect(page.locator('a[href="https://www.youtube.com/@DataFright"]').first()).toBeVisible()
     expect(await page.locator('a[href^="tel:"]').count(), 'no phone link').toBe(0)
+  })
+
+  test('no personal email address appears on any sheet', async ({ page }) => {
+    for (const route of ROUTES) {
+      await page.goto(route.path)
+      await page.waitForSelector('h1')
+      const html = await page.content()
+      const addresses = new Set(html.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])
+      expect([...addresses].filter(a => a !== 'support.datafright@proton.me'), route.path).toEqual([])
+    }
   })
 
   test('/privacy is gone', async ({ page }) => {

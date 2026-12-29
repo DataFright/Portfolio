@@ -1,10 +1,9 @@
 import { contacts } from "../content/site.js"
 
-// withSupport adds the product support address (used on /contact).
-export default function ContactList({ withSupport = false }) {
+export default function ContactList() {
   return (
     <ul className="contact-list">
-      {contacts.filter(item => withSupport || !item.support).map(item => (
+      {contacts.map(item => (
         <li key={item.label}>
           <span>{item.label}</span>
           <a

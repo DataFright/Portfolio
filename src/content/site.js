@@ -4,20 +4,12 @@
 export const SITE = {
   owner: "Matthew Swaney",
   brand: "DataFright",
-  email: "matthew.j.swaney@gmail.com",
   supportEmail: "support.datafright@proton.me",
   replyWindow: "3 business days",
 }
 
 export const contacts = [
-  { label: "Email", text: SITE.email, href: `mailto:${SITE.email}` },
-  // Shown on /contact only (ContactList withSupport); the home card keeps the short list.
-  {
-    label: "Support",
-    text: SITE.supportEmail,
-    href: `mailto:${SITE.supportEmail}`,
-    support: true,
-  },
+  { label: "Email", text: SITE.supportEmail, href: `mailto:${SITE.supportEmail}` },
   {
     label: "Publisher",
     text: "DataFright on the Unity Asset Store",

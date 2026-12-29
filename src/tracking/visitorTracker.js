@@ -3,11 +3,15 @@ const SITE_KEY = (import.meta.env.VITE_TRACKING_SITE_KEY || 'portfolio').trim()
 
 const OWNER_FLAG_KEY = 'portfolio_owner_optout'
 
-let pageViewSent = false
+// A reader who has not touched the page for this long is treated as away, so a
+// tab left open overnight does not count as eight hours of reading.
+const IDLE_AFTER_MS = 60_000
+const HEARTBEAT_MS = 30_000
+const SCROLL_THRESHOLDS = [25, 50, 75, 90]
 
-function nowMs() {
-  return Date.now()
-}
+// State for the page currently on screen. Every navigation is a full page load
+// (see routes.jsx), so there is one of these per load, or per back/forward restore.
+let page = null
 
 /**
  * Suppress tracking for the site owner.
@@ -30,37 +34,35 @@ function isOwnerVisit() {
   }
 }
 
-function getOrCreateVisitorId() {
-  const key = 'portfolio_visitor_id'
-  const existing = localStorage.getItem(key)
-  if (existing) return existing
-
-  const created = (typeof crypto !== 'undefined' && crypto.randomUUID)
+function newId() {
+  return (typeof crypto !== 'undefined' && crypto.randomUUID)
     ? crypto.randomUUID()
-    : `${nowMs()}-${Math.random().toString(36).slice(2)}`
-
-  localStorage.setItem(key, created)
-  return created
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`
 }
 
-function getOrCreateSessionId() {
-  const key = 'portfolio_session_id'
-  const existing = sessionStorage.getItem(key)
-  if (existing) return existing
+// Browsers with storage blocked throw on the first access. They get an id that
+// lasts for this page only, rather than an exception that stops the site rendering.
+const fallbackIds = {}
 
-  const created = (typeof crypto !== 'undefined' && crypto.randomUUID)
-    ? crypto.randomUUID()
-    : `${nowMs()}-${Math.random().toString(36).slice(2)}`
-
-  sessionStorage.setItem(key, created)
-  return created
+function getOrCreateId(storageName, key) {
+  try {
+    const storage = window[storageName]
+    const existing = storage.getItem(key)
+    if (existing) return existing
+    const created = newId()
+    storage.setItem(key, created)
+    return created
+  } catch {
+    fallbackIds[key] ??= newId()
+    return fallbackIds[key]
+  }
 }
 
 function buildBaseEvent() {
   return {
     siteKey: SITE_KEY,
-    visitorId: getOrCreateVisitorId(),
-    sessionId: getOrCreateSessionId(),
+    visitorId: getOrCreateId('localStorage', 'portfolio_visitor_id'),
+    sessionId: getOrCreateId('sessionStorage', 'portfolio_session_id'),
     pageUrl: window.location.href,
     path: window.location.pathname,
     referrer: document.referrer || null,
@@ -76,97 +78,215 @@ function buildBaseEvent() {
     },
     doNotTrack: navigator.doNotTrack || null,
     touchPoints: navigator.maxTouchPoints || 0,
+    webdriver: navigator.webdriver === true,
   }
 }
 
-function postEvent(type, payload = {}, useBeacon = false) {
+/**
+ * Send one event. text/plain keeps this a "simple" cross-origin request: with
+ * application/json the browser must ask permission first (a CORS preflight), and
+ * that second round trip is what lost nearly every event sent as a page closed.
+ * The Worker parses the body as JSON whatever the header says.
+ */
+function postEvent(type, payload = {}) {
   if (!TRACKING_ENDPOINT) return
-  if (isOwnerVisit()) return
 
-  const body = JSON.stringify({
-    type,
-    timestamp: nowMs(),
-    ...buildBaseEvent(),
-    ...payload,
-  })
+  // Tracking must never interfere with the page, so nothing here may throw.
+  try {
+    if (isOwnerVisit()) return
 
-  const url = `${TRACKING_ENDPOINT.replace(/\/$/, '')}/collect`
+    const url = `${TRACKING_ENDPOINT.replace(/\/$/, '')}/collect`
+    const body = JSON.stringify({ type, timestamp: Date.now(), ...buildBaseEvent(), ...payload })
+    const contentType = 'text/plain;charset=UTF-8'
 
-  if (useBeacon && navigator.sendBeacon) {
-    const blob = new Blob([body], { type: 'application/json' })
-    navigator.sendBeacon(url, blob)
-    return
+    // keepalive lets the request outlive the page; sendBeacon covers browsers without it.
+    if (!('keepalive' in Request.prototype) && navigator.sendBeacon) {
+      navigator.sendBeacon(url, new Blob([body], { type: contentType }))
+      return
+    }
+
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': contentType },
+      body,
+      credentials: 'omit',
+      keepalive: true,
+    }).catch(() => {})
+  } catch {
+    // Ignored on purpose.
   }
+}
 
-  fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body,
-    keepalive: true,
-  }).catch(() => {
-    // Tracking must never interfere with UX.
-  })
+function pctScrolled() {
+  const doc = document.documentElement
+  const max = Math.max(1, doc.scrollHeight - window.innerHeight)
+  return Math.min(100, Math.round((Math.max(0, window.scrollY) / max) * 100))
+}
+
+/** Bank the active time since the last call: visible, and used within IDLE_AFTER_MS. */
+function settleActiveTime() {
+  const now = performance.now()
+  if (page.visible) {
+    const activeUntil = Math.min(now, page.lastInputAt + IDLE_AFTER_MS)
+    page.activeMs += Math.max(0, activeUntil - page.settledAt)
+  }
+  page.settledAt = now
+}
+
+function pageMetrics() {
+  settleActiveTime()
+  return {
+    pageId: page.id,
+    engagedMs: Math.round(performance.now() - page.startedAt),
+    activeMs: Math.round(page.activeMs),
+    scrollMax: page.maxScroll,
+    hadInput: page.hadInput,
+  }
+}
+
+function beginPage() {
+  const now = performance.now()
+  page = {
+    id: newId(),
+    startedAt: now,
+    settledAt: now,
+    lastInputAt: now,
+    activeMs: 0,
+    visible: document.visibilityState === 'visible',
+    maxScroll: 0,
+    thresholdsSent: new Set(),
+    hadInput: false,
+    lastReport: '',
+  }
+  postEvent('page_view', { pageId: page.id })
 }
 
 export function trackPageView() {
-  if (pageViewSent) return
-  pageViewSent = true
-  postEvent('page_view')
+  if (page) return
+
+  // Chrome can load a page in the background before the visitor opens it. That
+  // is not a visit until it is actually shown.
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', () => { if (!page) beginPage() }, { once: true })
+    return
+  }
+  beginPage()
+}
+
+/** What was clicked, in words the report can show. Returns null for non-links. */
+function describeClick(event) {
+  const link = event.target?.closest?.('a[href]')
+  if (!link) return null
+
+  const url = new URL(link.href, window.location.href)
+  let kind = 'page'
+  let target = url.pathname
+
+  if (url.protocol === 'mailto:') {
+    kind = 'email'
+  } else if (url.origin !== window.location.origin) {
+    kind = 'external'
+    target = url.host + url.pathname
+  } else if (url.pathname === window.location.pathname && url.hash) {
+    kind = 'jump'
+    target = url.hash
+  }
+
+  const clean = text => (text || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+  const area = link.closest('article, section, nav, header, aside')
+  return {
+    kind,
+    target: target.slice(0, 200),
+    text: clean(link.innerText) || clean(link.getAttribute('aria-label')),
+    area: clean(area?.querySelector('h1, h2, h3')?.textContent) || clean(area?.getAttribute('aria-label')),
+  }
 }
 
 export function startEngagementTracking() {
   if (!TRACKING_ENDPOINT) return () => {}
 
-  const thresholds = [25, 50, 75, 90]
-  const seen = new Set()
-  const startedAt = nowMs()
-  let maxScroll = 0
+  // Each report carries running totals, so a repeat with nothing new is skipped.
+  const report = type => {
+    if (!page) return
+    const metrics = pageMetrics()
+    const signature = `${page.id}|${Math.round(metrics.activeMs / 500)}|${metrics.scrollMax}`
+    if (signature === page.lastReport) return
+    page.lastReport = signature
+    postEvent(type, metrics)
+  }
 
-  const pctScrolled = () => {
-    const doc = document.documentElement
-    const max = Math.max(1, doc.scrollHeight - window.innerHeight)
-    const current = Math.max(0, window.scrollY)
-    return Math.min(100, Math.round((current / max) * 100))
+  const noteActivity = () => {
+    settleActiveTime()
+    page.lastInputAt = performance.now()
+  }
+
+  const onInput = event => {
+    if (!page) return
+    noteActivity()
+    // Only whether a real input happened. Never which key, or where.
+    if (event.isTrusted) page.hadInput = true
   }
 
   const onScroll = () => {
-    maxScroll = Math.max(maxScroll, pctScrolled())
-    thresholds.forEach(t => {
-      if (maxScroll >= t && !seen.has(t)) {
-        seen.add(t)
-        postEvent('scroll_depth', { scrollDepth: t })
+    if (!page) return
+    noteActivity()
+    page.maxScroll = Math.max(page.maxScroll, pctScrolled())
+    SCROLL_THRESHOLDS.forEach(t => {
+      if (page.maxScroll >= t && !page.thresholdsSent.has(t)) {
+        page.thresholdsSent.add(t)
+        postEvent('scroll_depth', { ...pageMetrics(), scrollDepth: t })
       }
     })
   }
 
-  const sendHeartbeat = (type, useBeacon = false) => {
-    postEvent(type, {
-      engagedMs: Math.max(0, nowMs() - startedAt),
-      scrollMax: maxScroll,
-    }, useBeacon)
+  // Sent as an engagement event with a `click` field: the event types the Worker
+  // accepts are a fixed list, and a click is one more engagement signal.
+  const onClick = event => {
+    if (!page || (event.type === 'auxclick' && event.button !== 1)) return
+    let click = null
+    try {
+      click = describeClick(event)
+    } catch {
+      return
+    }
+    if (click) postEvent('engagement', { ...pageMetrics(), click })
   }
-
-  const heartbeat = window.setInterval(() => sendHeartbeat('engagement'), 30000)
 
   const onVisibility = () => {
-    if (document.visibilityState === 'hidden') {
-      sendHeartbeat('visibility_hidden', true)
-    }
+    if (!page) return
+    settleActiveTime()
+    page.visible = document.visibilityState === 'visible'
+    if (page.visible) page.lastInputAt = performance.now()
+    else report('visibility_hidden')
   }
 
-  const onPageHide = () => sendHeartbeat('session_end', true)
+  const onPageHide = () => report('session_end')
 
-  window.addEventListener('scroll', onScroll, { passive: true })
+  // Back/forward can restore a finished page from memory without loading it again.
+  const onPageShow = event => {
+    if (event.persisted) beginPage()
+  }
+
+  const inputEvents = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart']
+  const passive = { passive: true }
+  const heartbeat = window.setInterval(() => report('engagement'), HEARTBEAT_MS)
+
+  inputEvents.forEach(name => window.addEventListener(name, onInput, passive))
+  window.addEventListener('scroll', onScroll, passive)
+  document.addEventListener('click', onClick, true)
+  document.addEventListener('auxclick', onClick, true)
   document.addEventListener('visibilitychange', onVisibility)
   window.addEventListener('pagehide', onPageHide)
-
-  onScroll()
+  window.addEventListener('pageshow', onPageShow)
 
   return () => {
     clearInterval(heartbeat)
-    window.removeEventListener('scroll', onScroll)
+    inputEvents.forEach(name => window.removeEventListener(name, onInput, passive))
+    window.removeEventListener('scroll', onScroll, passive)
+    document.removeEventListener('click', onClick, true)
+    document.removeEventListener('auxclick', onClick, true)
     document.removeEventListener('visibilitychange', onVisibility)
     window.removeEventListener('pagehide', onPageHide)
-    sendHeartbeat('tracking_cleanup', true)
+    window.removeEventListener('pageshow', onPageShow)
   }
 }

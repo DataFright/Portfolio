@@ -20,12 +20,15 @@ const ALLOWED_EVENT_TYPES = new Set([
   'tracking_cleanup',
 ])
 const MAX_BODY_BYTES = 8 * 1024
+const MAX_REPORT_DAYS = 200
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data, null, 2), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
       ...headers,
     },
   })
@@ -179,6 +182,11 @@ function botAnalysisFromRequest(ua, payload) {
     reasons.push('playwright_runtime')
   }
 
+  if (payload.webdriver === true) {
+    score += 70
+    reasons.push('automated_browser')
+  }
+
   if ((payload.touchPoints || 0) === 0 && /mobile|android|iphone|ipad/i.test(ua || '')) {
     score += 15
     reasons.push('mobile_ua_without_touch')
@@ -317,7 +325,15 @@ function recruiterBand(score) {
   return 'weak_candidate_signal'
 }
 
-function requireAdminAuth(request, env) {
+// Compares hashes, so the time taken says nothing about how much of a guess matched.
+async function safeEqual(a, b) {
+  const [hashA, hashB] = await Promise.all([sha256Hex(a), sha256Hex(b)])
+  let diff = 0
+  for (let i = 0; i < hashA.length; i += 1) diff |= hashA.charCodeAt(i) ^ hashB.charCodeAt(i)
+  return diff === 0
+}
+
+async function requireAdminAuth(request, env) {
   const auth = request.headers.get('Authorization') || ''
   const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : ''
   const code = request.headers.get('X-Access-Code') || ''
@@ -326,7 +342,11 @@ function requireAdminAuth(request, env) {
     return 'Server secrets are not configured'
   }
 
-  if (token !== env.ADMIN_TOKEN || code !== env.ADMIN_CODE) {
+  const [tokenOk, codeOk] = await Promise.all([
+    safeEqual(token, env.ADMIN_TOKEN),
+    safeEqual(code, env.ADMIN_CODE),
+  ])
+  if (!tokenOk || !codeOk) {
     return 'Unauthorized'
   }
 
@@ -633,13 +653,13 @@ async function handleCollect(request, env) {
 }
 
 async function handleSummary(request, env) {
-  const authError = requireAdminAuth(request, env)
+  const authError = await requireAdminAuth(request, env)
   if (authError) return json({ ok: false, error: authError }, 401)
 
   await refreshRecentRollups(env, 2)
 
   const { searchParams } = new URL(request.url)
-  const days = Math.max(1, Math.min(90, toInt(searchParams.get('days'), 7)))
+  const days = Math.max(1, Math.min(MAX_REPORT_DAYS, toInt(searchParams.get('days'), 7)))
   const sinceTs = Date.now() - days * 24 * 60 * 60 * 1000
 
   const totals = await env.DB.prepare(`
@@ -739,11 +759,11 @@ async function handleSummary(request, env) {
 }
 
 async function handleDaily(request, env) {
-  const authError = requireAdminAuth(request, env)
+  const authError = await requireAdminAuth(request, env)
   if (authError) return json({ ok: false, error: authError }, 401)
 
   const { searchParams } = new URL(request.url)
-  const days = Math.max(1, Math.min(90, toInt(searchParams.get('days'), 30)))
+  const days = Math.max(1, Math.min(MAX_REPORT_DAYS, toInt(searchParams.get('days'), 30)))
 
   await refreshRecentRollups(env, 2)
 
@@ -766,7 +786,7 @@ async function handleDaily(request, env) {
 }
 
 async function handleRollup(request, env) {
-  const authError = requireAdminAuth(request, env)
+  const authError = await requireAdminAuth(request, env)
   if (authError) return json({ ok: false, error: authError }, 401)
 
   const { searchParams } = new URL(request.url)
@@ -781,11 +801,11 @@ async function handleRollup(request, env) {
 }
 
 async function handleCandidates(request, env) {
-  const authError = requireAdminAuth(request, env)
+  const authError = await requireAdminAuth(request, env)
   if (authError) return json({ ok: false, error: authError }, 401)
 
   const { searchParams } = new URL(request.url)
-  const days = Math.max(1, Math.min(90, toInt(searchParams.get('days'), 14)))
+  const days = Math.max(1, Math.min(MAX_REPORT_DAYS, toInt(searchParams.get('days'), 14)))
   const limit = Math.max(1, Math.min(100, toInt(searchParams.get('limit'), 25)))
   const sinceTs = Date.now() - days * 24 * 60 * 60 * 1000
 
@@ -843,11 +863,11 @@ async function handleCandidates(request, env) {
 }
 
 async function handleVisits(request, env) {
-  const authError = requireAdminAuth(request, env)
+  const authError = await requireAdminAuth(request, env)
   if (authError) return json({ ok: false, error: authError }, 401)
 
   const { searchParams } = new URL(request.url)
-  const days = Math.max(1, Math.min(90, toInt(searchParams.get('days'), 14)))
+  const days = Math.max(1, Math.min(MAX_REPORT_DAYS, toInt(searchParams.get('days'), 14)))
   const limit = Math.max(1, Math.min(200, toInt(searchParams.get('limit'), 50)))
   const sinceTs = Date.now() - days * 24 * 60 * 60 * 1000
 
@@ -892,7 +912,7 @@ async function handleVisits(request, env) {
 }
 
 async function handleExport(request, env) {
-  const authError = requireAdminAuth(request, env)
+  const authError = await requireAdminAuth(request, env)
   if (authError) return json({ ok: false, error: authError }, 401)
 
   const { searchParams } = new URL(request.url)

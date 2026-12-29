@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import * as visitors from './tracking/commands.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -37,6 +38,9 @@ const OWNER_TIMEZONE = process.env.TRACKING_OWNER_TIMEZONE || Intl.DateTimeForma
 
 function usage() {
   console.log(`Usage:
+  node scripts/tracking-query.mjs dashboard [--days=183] [--open=false]
+  node scripts/tracking-query.mjs people [--days=183]
+  node scripts/tracking-query.mjs name <visitor id> "Name" [--known]
   node scripts/tracking-query.mjs summary [--days=7]
   node scripts/tracking-query.mjs recent [--limit=50]
   node scripts/tracking-query.mjs candidates [--days=14] [--limit=25]
@@ -59,12 +63,16 @@ If those are not exported, this script also reads ./tracking.env automatically.
 function parseArgs(argv) {
   const [command, ...rest] = argv
   const options = {}
+  const values = []
   for (const item of rest) {
-    if (!item.startsWith('--')) continue
+    if (!item.startsWith('--')) {
+      values.push(item)
+      continue
+    }
     const [k, v] = item.slice(2).split('=')
     options[k] = v
   }
-  return { command, options }
+  return { command, options, values }
 }
 
 async function request(path) {
@@ -321,7 +329,7 @@ function printVisitIntelReport(data, days, limit) {
 }
 
 async function main() {
-  const { command, options } = parseArgs(process.argv.slice(2))
+  const { command, options, values } = parseArgs(process.argv.slice(2))
 
   if (!BASE_URL || !TOKEN || !CODE) {
     usage()
@@ -332,6 +340,10 @@ async function main() {
     usage()
     process.exit(0)
   }
+
+  if (command === 'dashboard') return visitors.dashboard(request, ROOT_DIR, options)
+  if (command === 'people') return visitors.people(request, ROOT_DIR, options)
+  if (command === 'name') return visitors.name(request, ROOT_DIR, values, options)
 
   if (command === 'summary') {
     const days = options.days || '7'

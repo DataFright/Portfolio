@@ -165,7 +165,9 @@ This repo now includes private visitor intelligence plumbing that does not rende
 - Country/region/city (Cloudflare edge metadata)
 - ASN and network org where available
 - User-Agent and bot/human score
-- Engagement metrics: time on page, max scroll depth, repeat sessions
+- Engagement metrics: active time per page, max scroll depth, repeat sessions
+- Links clicked: the link, its text and the section it sits in
+- Whether the visitor used a mouse, touch screen or keyboard at all (never what was typed)
 - Visit timestamp in UTC (`visit_iso`)
 - Stable visitor key hash (`visitor_key`) for repeat-identification without personal name data
 - Device classification (`desktop`, `mobile`, `tablet`, `touch_desktop`)
@@ -215,7 +217,28 @@ Optional parser setting in `tracking.env`:
 
 - `TRACKING_OWNER_TIMEZONE` (example: `America/Chicago`) for owner-local time display in visit reports.
 
-Run:
+Start with these two, which cover the last six months:
+
+```bash
+npm run tracking:dashboard
+npm run tracking:people
+```
+
+`tracking:dashboard` builds a report page and opens it. `tracking:people` prints the same visitors in the terminal. Both sort visitors into people, not sure, bots and the site owner, and show each visit's pages, time per page, scrolling and clicks. "About" marks times worked out from older data, before pages reported their own active time.
+
+Name a visitor with the id shown in the report. Add `--known` for people you know:
+
+```bash
+npm run tracking:name -- 1a2b3c4d "Alex" --known
+```
+
+Names, owner settings and reports are saved in `tracking-private/`, which git ignores. Never commit or publish that folder. To leave your own visits out, set your network and city in `tracking-private/people.json`:
+
+```json
+{ "owner": { "asn": 64500, "city": "Your City" }, "people": {} }
+```
+
+The older reports print raw figures:
 
 ```bash
 npm run tracking:summary -- --days=7
